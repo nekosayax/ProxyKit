@@ -176,6 +176,10 @@ jobs:
               awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
           done
 
+          for file in download/special/*-domains.list; do
+              awk '/_.*\.skk\.moe/ { next } /^+\./ { sub(/^+\./, "DOMAIN-SUFFIX,"); print; next } /^\w/ { print "DOMAIN," $0 }' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
           for file in download/special/*-surge.list; do
               awk '!/_.*\.skk\.moe/' "$file" > tmp.list && mv tmp.list "${file}"
           done
@@ -394,8 +398,6 @@ jobs:
               fi
           done
 
-          dedupe_classical_to_clash_domain 'meta/fake-ip-filter.list' > 'meta/domain/fake-ip-filter.list'
-
           format_ruleset_no_cidr 'download/special/china-rules.list' | grep -v '^DOMAIN-KEYWORD,' > tmp_china_rules.list
           cat 'download/special/accelerated-china.list' tmp_china_rules.list > 'cn.list'
           sort 'meta/proxy.list' | uniq > tmp_remove.list
@@ -478,7 +480,7 @@ jobs:
           done
           rm -f quantumultx/*-resolve.list
 
-      - name: Generate loon ruleset
+      - name: Generate loon and surge ruleset
         run: |
           for file in meta/*.list; do
               awk '{
@@ -486,63 +488,7 @@ jobs:
                       next;
                   }
                   print;
-              }' "$file" > "loon/$(basename "$file")"
-          done
-
-      - name: Generate egern ruleset
-        run: |
-          for file in meta/*.list; do
-              grep -q ',no-resolve$' "$file" && found_no_resolve=1 || found_no_resolve=0
-              awk -F',' -v found_no_resolve="$found_no_resolve" '
-              BEGIN {
-                  if (found_no_resolve) print "no_resolve: true";
-              }
-              {
-                  if($1 == "DOMAIN-REGEX" && match($0, ",")){
-                      $2 = substr($0, RSTART + 1);
-                  }
-                  sub(/^"/, "", $2);
-                  sub(/^'"'"'/, "", $2);
-                  sub(/"$/, "", $2);
-                  sub(/'"'"'$/, "", $2);
-                  chars = "[{}\\[\\]&*#|<>!%@`]"
-                  if ($2 ~ "^" chars) {
-                      $2 = sprintf("\x27%s\x27", $2);
-                  }
-                  if ($1 == "DOMAIN") {
-                      if (!domain++) print "domain_set:";
-                      print "- " $2;
-                  } else if ($1 == "DOMAIN-SUFFIX") {
-                      if (!suffix++) print "domain_suffix_set:";
-                      print "- " $2;
-                  } else if ($1 == "DOMAIN-KEYWORD") {
-                      if (!keyword++) print "domain_keyword_set:";
-                      print "- " $2;
-                  } else if ($1 == "DOMAIN-WILDCARD") {
-                      if (!wildcard++) print "domain_wildcard_set:";
-                      print "- " $2;
-                  } else if ($1 == "DOMAIN-REGEX") {
-                      if (!regex++) print "domain_regex_set:";
-                      print "- " $2;
-                  } else if ($1 == "IP-CIDR") {
-                      if (!cidr++) print "ip_cidr_set:";
-                      print "- " $2;
-                  } else if ($1 == "IP-CIDR6") {
-                      if (!cidr6++) print "ip_cidr6_set:";
-                      print "- " $2;
-                  }
-              }' "$file" > "egern/$(basename "$file" ".list").yaml"
-          done
-
-      - name: Generate surge ruleset
-        run: |
-          for file in meta/*.list; do
-              awk '{
-                  if ($0 ~ /^DOMAIN-REGEX,/) {
-                      next;
-                  }
-                  print;
-              }' "$file" > "surge/$(basename "$file")"
+              }' "$file" | tee "loon/$(basename "$file")" > "surge/$(basename "$file")"
           done
 
       - name: Move files to push directory
@@ -565,13 +511,6 @@ jobs:
           git commit -m "Auto Update Ruleset ${update_version}"
           git remote add origin "https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
           git push -f origin ruleset
-
-      - name: Purge jsdelivr CDN
-        run: |
-          cd push || exit 1
-          for file in $(ls); do
-              curl -i "https://purge.jsdelivr.net/gh/${{ github.repository }}@ruleset/${file}"
-          done
 
       - name: Delete old workflow runs
         uses: Mattraks/delete-workflow-runs@v2
