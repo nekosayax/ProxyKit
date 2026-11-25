@@ -193,14 +193,6 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>fake-ip-filter</code></td>
-      <td>fake-ip 过滤黑名单
-      <br> 规则源:
-      <a href="https://github.com/juewuy/ShellCrash">@juewuy/ShellCrash</a>
-      <a href="https://github.com/vernesong/OpenClash">@vernesong/OpenClash</a>
-      </td>
-    </tr>
-    <tr>
       <td><code>forum</code></td>
       <td>国外常见论坛平台
       <br> 包括 Reddit，V2EX，Quora，PTT，4chan 等
@@ -780,12 +772,6 @@ egern/
         <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/facebook.list">[meta/domain] facebook(text)</a></td>
         <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/facebook.mrs">[meta/ipcidr] facebook(mrs)</a><br><br>
         <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/facebook.list">[meta/ipcidr] facebook(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/fake-ip-filter.mrs">[meta/domain] fake-ip-filter(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/fake-ip-filter.list">[meta/domain] fake-ip-filter(text)</a></td>
-        <td></td>
         <td></td>
     </tr>
     <tr>
