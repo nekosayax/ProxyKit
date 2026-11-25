@@ -176,10 +176,6 @@ jobs:
               awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
           done
 
-          for file in download/special/*-domains.list; do
-              awk '/_.*\.skk\.moe/ { next } /^+\./ { sub(/^+\./, "DOMAIN-SUFFIX,"); print; next } /^\w/ { print "DOMAIN," $0 }' "$file" > tmp.list && mv tmp.list "${file}"
-          done
-
           for file in download/special/*-surge.list; do
               awk '!/_.*\.skk\.moe/' "$file" > tmp.list && mv tmp.list "${file}"
           done
