@@ -238,7 +238,6 @@ jobs:
         run: |
           cat 'download/surge/AWAvenue.list' \
               'download/surge/PCDN.list' \
-              'meta/httpdns.list' \
           > meta/adrules.list
 
       - name: Merge apple-proxy file
