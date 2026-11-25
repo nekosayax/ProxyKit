@@ -362,7 +362,8 @@ jobs:
 
       - name: Merge proxy file
         run: |
-          cat 'meta/gfw.list' \
+          cat 'meta/tiktok.list' \
+              'meta/gfw.list' \
               'download/surge/Global.list' \
               'download/surge/Proxy.list' \
               'download/special/proxy-data.list' \
