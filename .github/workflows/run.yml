@@ -490,6 +490,51 @@ jobs:
                   print;
               }' "$file" | tee "loon/$(basename "$file")" > "surge/$(basename "$file")"
           done
+      - name: Generate egern ruleset
+        run: |
+          for file in meta/*.list; do
+              grep -q ',no-resolve$' "$file" && found_no_resolve=1 || found_no_resolve=0
+              awk -F',' -v found_no_resolve="$found_no_resolve" '
+              BEGIN {
+                  if (found_no_resolve) print "no_resolve: true";
+              }
+              {
+                  if($1 == "DOMAIN-REGEX" && match($0, ",")){
+                      $2 = substr($0, RSTART + 1);
+                  }
+                  sub(/^"/, "", $2);
+                  sub(/^'"'"'/, "", $2);
+                  sub(/"$/, "", $2);
+                  sub(/'"'"'$/, "", $2);
+                  chars = "[{}\\[\\]&*#|<>!%@`]"
+                  if ($2 ~ "^" chars) {
+                      $2 = sprintf("\x27%s\x27", $2);
+                  }
+                  if ($1 == "DOMAIN") {
+                      if (!domain++) print "domain_set:";
+                      print "- " $2;
+                  } else if ($1 == "DOMAIN-SUFFIX") {
+                      if (!suffix++) print "domain_suffix_set:";
+                      print "- " $2;
+                  } else if ($1 == "DOMAIN-KEYWORD") {
+                      if (!keyword++) print "domain_keyword_set:";
+                      print "- " $2;
+                  } else if ($1 == "DOMAIN-WILDCARD") {
+                      if (!wildcard++) print "domain_wildcard_set:";
+                      print "- " $2;
+                  } else if ($1 == "DOMAIN-REGEX") {
+                      if (!regex++) print "domain_regex_set:";
+                      print "- " $2;
+                  } else if ($1 == "IP-CIDR") {
+                      if (!cidr++) print "ip_cidr_set:";
+                      print "- " $2;
+                  } else if ($1 == "IP-CIDR6") {
+                      if (!cidr6++) print "ip_cidr6_set:";
+                      print "- " $2;
+                  }
+              }' "$file" > "egern/$(basename "$file" ".list").yaml"
+          done
+
 
       - name: Move files to push directory
         run: |
