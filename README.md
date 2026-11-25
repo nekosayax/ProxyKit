@@ -70,13 +70,10 @@ egern/
   <tbody>
     <tr>
       <td><code>adrules</code></td>
-      <td>广告屏蔽规则 + <code>httpdns</code>
+      <td>广告屏蔽规则
       <br> 规则源:
       <a href="https://github.com/TG-Twilight/AWAvenue-Ads-Rule">@TG-Twilight/AWAvenue-Ads-Rule</a>
       <a href="https://github.com/uselibrary/PCDN">@uselibrary/PCDN</a>
-      <br> <code>httpdns</code>规则源:
-      <a href="https://github.com/VirgilClyne/GetSomeFries">@VirgilClyne/GetSomeFries</a>
-      <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
       </td>
     </tr>
     <tr>
