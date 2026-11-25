@@ -403,6 +403,9 @@ jobs:
           sort 'meta/proxy.list' | uniq > tmp_remove.list
           sort 'cn.list' 'tmp_remove.list' | uniq | domain_dedupe | grep -vxF -f 'tmp_remove.list' | ruleset_sort > 'meta/cn.list'
 
+          sort 'meta/adrules.list' 'meta/ai.list' 'meta/apple.list' 'meta/apple-cn.list' 'meta/discord.list' 'meta/games-cn.list' 'meta/games.list' 'meta/gits.list' 'meta/google.list' 'meta/instagram.list' 'meta/spotify.list' 'meta/douyin.list' 'meta/tiktok.list' 'meta/twitch.list' 'meta/twitter.list' 'meta/youtube.list' 'meta/bilibili.list' 'meta/cn.list' 'meta/cncidr.list' | uniq > tmp_remove_proxy.list
+          sort 'meta/proxy.list' 'tmp_remove_proxy.list' | uniq | domain_dedupe | grep -vxF -f 'tmp_remove_proxy.list' | ruleset_sort > tmp_proxy.list && mv tmp_proxy.list 'meta/proxy.list'
+
           awk '{ sub(/,no-resolve$/, ""); print }' meta/cncidr.list > meta/cncidr-resolve.list
 
 
