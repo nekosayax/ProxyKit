@@ -163,8 +163,6 @@ jobs:
               'china-rules.list https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25adbc0394103807.list'
               'proxy-data.list https://github.com/Loyalsoldier/v2ray-rules-dat/raw/refs/heads/release/proxy-list.txt'
               'tiktok-host.list https://github.com/jmdugan/blocklists/raw/refs/heads/master/corporations/tiktok/all'
-              'fake-ip-filter-sc.list https://github.com/juewuy/ShellCrash/raw/refs/heads/dev/public/fake_ip_filter.list'
-              'fake-ip-filter-oc.list https://github.com/vernesong/OpenClash/raw/refs/heads/master/luci-app-openclash/root/etc/openclash/custom/openclash_custom_fake_filter.list'
           )
 
           for file in "${files[@]}"; do
@@ -371,17 +369,6 @@ jobs:
           > meta/proxy.list
 
 
-      - name: Merge fake-ip-filter file
-        run: |
-          source scripts/ruleset_process.sh
-
-          cat 'download/special/fake-ip-filter-sc.list' \
-              'download/special/fake-ip-filter-oc.list' \
-              'custom/domain/fake-ip-filter.list' \
-              | \
-              clash_domain_to_classical \
-          > meta/fake-ip-filter.list
-
       - name: Deduplicate ruleset
         run: |
           source scripts/ruleset_process.sh
@@ -538,7 +525,6 @@ jobs:
 
       - name: Move files to push directory
         run: |
-          rm -f meta/fake-ip-filter.list
           cp -r meta/ push/
           cp -r surge/ push/
           cp -r quantumultx/ push/
