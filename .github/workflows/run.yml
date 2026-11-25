@@ -79,7 +79,7 @@ jobs:
 
       - name: Download meta ruleset
         run: |
-          domain_lists=('category-httpdns-cn' 'apple' 'onedrive' 'github' 'gitlab' 'gitee' 'gitbook' 'apple-intelligence' 'category-ai-!cn' 'paypal' 'category-game-accelerator-cn' 'category-game-platforms-download@cn' 'category-games@cn' 'category-game-platforms-download' 'category-games-!cn' 'category-forums' 'discord' 'line' 'telegram' 'whatsapp' 'instagram' 'twitter' 'threads' 'facebook' 'tiktok' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'disney' 'primevideo' 'netflix' 'apple-tvplus' 'tld-!cn' 'category-anticensorship' 'gfw' 'private' 'category-cryptocurrency' 'wise')
+          domain_lists=('category-httpdns-cn' 'apple' 'onedrive' 'github' 'gitlab' 'gitee' 'gitbook' 'apple-intelligence' 'category-ai-!cn' 'paypal' 'category-game-accelerator-cn' 'category-game-platforms-download@cn' 'category-games@cn' 'category-game-platforms-download' 'category-games-!cn' 'category-forums' 'discord' 'line' 'telegram' 'whatsapp' 'instagram' 'twitter' 'threads' 'facebook' 'tiktok' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'disney' 'primevideo' 'netflix' 'apple-tvplus' 'tld-!cn' 'category-anticensorship' 'gfw' 'private')
 
           for list in "${domain_lists[@]}"; do
               cp "${mihomo_domains}/${list}.list" "download/meta/${list}.list"
@@ -97,7 +97,6 @@ jobs:
               'ai.list https://github.com/ACL4SSR/ACL4SSR/raw/refs/heads/master/Clash/Ruleset/AI.list'
               'DouYin.list https://github.com/LM-Firefly/Rules/raw/refs/heads/master/Domestic-Services/ByteDance.list'
               'Game.list https://github.com/LM-Firefly/Rules/raw/refs/heads/master/Game.list'
-              'crypto.list https://github.com/ACL4SSR/ACL4SSR/raw/refs/heads/master/Clash/Ruleset/Crypto.list'
           )
 
           for file in "${files[@]}"; do
@@ -113,7 +112,7 @@ jobs:
 
       - name: Download surge ruleset
         run: |
-          surge_lists=('AppleProxy' 'OneDrive' 'GitHub' 'GitLab' 'Gitee' 'GitBook' 'PayPal' 'SteamCN' 'Game' 'Reddit' 'Discord' 'Whatsapp' 'Line' 'Threads' 'Instagram' 'Facebook' 'Twitter' 'Telegram' 'TikTok' 'BiliBili' 'GoogleFCM' 'YouTube' 'Google' 'Spotify' 'Twitch' 'Disney' 'PrimeVideo' 'Netflix' 'AppleTV' 'Lan' 'DouYin' 'Crypto' 'Cryptocurrency')
+          surge_lists=('AppleProxy' 'OneDrive' 'GitHub' 'GitLab' 'Gitee' 'GitBook' 'PayPal' 'SteamCN' 'Game' 'Reddit' 'Discord' 'Whatsapp' 'Line' 'Threads' 'Instagram' 'Facebook' 'Twitter' 'Telegram' 'TikTok' 'BiliBili' 'GoogleFCM' 'YouTube' 'Google' 'Spotify' 'Twitch' 'Disney' 'PrimeVideo' 'Netflix' 'AppleTV' 'Lan' 'DouYin')
 
           for list in "${surge_lists[@]}"; do
               cp "${bm7_surge}/${list}/${list}.list" "download/surge/${list}.list"
@@ -362,13 +361,7 @@ jobs:
 
       - name: Merge proxy file
         run: |
-          cat 'custom/crypto.list' \
-              'download/surge/Crypto.list' \
-              'download/surge/Cryptocurrency.list' \
-              'download/meta/crypto.list' \
-              'download/meta/category-cryptocurrency.list' \
-              'download/meta/wise.list' \
-              'meta/tiktok.list' \
+          cat 'meta/tiktok.list' \
               'meta/gfw.list' \
               'download/surge/Global.list' \
               'download/surge/Proxy.list' \
