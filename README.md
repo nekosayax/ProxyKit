@@ -77,7 +77,6 @@ egern/
       <br> <code>httpdns</code>规则源:
       <a href="https://github.com/VirgilClyne/GetSomeFries">@VirgilClyne/GetSomeFries</a>
       <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
-      <a href="https://github.com/SunsetMkt/anti-ip-attribution">@SunsetMkt/anti-ip-attribution</a>
       </td>
     </tr>
     <tr>
@@ -256,7 +255,6 @@ egern/
       <br> 规则源:
       <a href="https://github.com/VirgilClyne/GetSomeFries">@VirgilClyne/GetSomeFries</a>
       <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
-      <a href="https://github.com/SunsetMkt/anti-ip-attribution">@SunsetMkt/anti-ip-attribution</a>
       </td>
     </tr>
     <tr>
@@ -949,7 +947,6 @@ egern/
 - [@SukkaW/Surge](https://github.com/SukkaW/Surge)
 - [@LM-Firefly/Rules](https://github.com/LM-Firefly/Rules)
 - [@ACL4SSR/ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)
-- [@SunsetMkt/anti-ip-attribution](https://github.com/SunsetMkt/anti-ip-attribution)
 - [@TG-Twilight/AWAvenue-Ads-Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)
 - [@VirgilClyne/GetSomeFries](https://github.com/VirgilClyne/GetSomeFries)
 - [@Elysian-Realme/FuGfConfig](https://github.com/Elysian-Realme/FuGfConfig)
