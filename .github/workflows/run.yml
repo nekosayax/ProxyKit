@@ -400,7 +400,7 @@ jobs:
 
           format_ruleset_no_cidr 'download/special/china-rules.list' | grep -v '^DOMAIN-KEYWORD,' > tmp_china_rules.list
           cat 'download/special/accelerated-china.list' tmp_china_rules.list > 'cn.list'
-          sort 'meta/proxy.list' 'meta/bilibili.list' 'meta/douyin.list' 'meta/private.list' | uniq > tmp_remove.list
+          sort 'meta/proxy.list' 'meta/bilibili.list' 'meta/douyin.list' 'meta/private.list' 'meta/games.list' 'meta/games-cn.list' | uniq > tmp_remove.list
           sort 'cn.list' 'tmp_remove.list' | uniq | domain_dedupe | grep -vxF -f 'tmp_remove.list' | ruleset_sort > 'meta/cn.list'
 
           sort 'meta/adrules.list' 'meta/ai.list' 'meta/apple.list' 'meta/apple-cn.list' 'meta/discord.list' 'meta/games-cn.list' 'meta/games.list' 'meta/gits.list' 'meta/google.list' 'meta/instagram.list' 'meta/spotify.list' 'meta/douyin.list' 'meta/tiktok.list' 'meta/twitch.list' 'meta/twitter.list' 'meta/youtube.list' 'meta/bilibili.list' 'meta/cn.list' 'meta/cncidr.list' | uniq > tmp_remove_proxy.list
