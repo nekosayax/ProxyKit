@@ -94,7 +94,6 @@ jobs:
           done
 
           files=(
-              'iplocation-reject.list https://github.com/SunsetMkt/anti-ip-attribution/raw/refs/heads/main/generated/rule-set-reject.list'
               'ai.list https://github.com/ACL4SSR/ACL4SSR/raw/refs/heads/master/Clash/Ruleset/AI.list'
               'DouYin.list https://github.com/LM-Firefly/Rules/raw/refs/heads/master/Domestic-Services/ByteDance.list'
               'Game.list https://github.com/LM-Firefly/Rules/raw/refs/heads/master/Game.list'
@@ -232,7 +231,6 @@ jobs:
       - name: Merge httpdns file
         run: |
           cat 'download/meta/category-httpdns-cn.list' \
-              'download/meta/iplocation-reject.list' \
               'download/surge/HTTPDNS.list' \
           > meta/httpdns.list
 
