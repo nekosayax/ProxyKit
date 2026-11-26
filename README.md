@@ -958,7 +958,3 @@ Egern/
 - [@Cats-Team/AdRules](https://github.com/Cats-Team/AdRules)
 - [@ConnersHua/RuleGo](https://github.com/ConnersHua/RuleGo)
 - [@jmdugan/blocklists](https://github.com/jmdugan/blocklists)
-
-## 项目 Star 数增长趋势
-
-[![Stargazers over time](https://starchart.cc/nekosayax/rule-set.svg?variant=adaptive)](https://starchart.cc/nekosayax/rule-set)
