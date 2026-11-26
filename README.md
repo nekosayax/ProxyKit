@@ -74,6 +74,7 @@ Egern/
       <br> 规则源:
       <a href="https://github.com/TG-Twilight/AWAvenue-Ads-Rule">@TG-Twilight/AWAvenue-Ads-Rule</a>
       <a href="https://github.com/uselibrary/PCDN">@uselibrary/PCDN</a>
+      <a href="https://github.com/217heidai/adblockfilters">@217heidai/adblockfilters</a>
       </td>
     </tr>
     <tr>
@@ -952,6 +953,7 @@ Egern/
 - [@XIU2/TrackersListCollection](https://github.com/XIU2/TrackersListCollection)
 - [@ngosang/trackerslist](https://github.com/ngosang/trackerslist)
 - [@uselibrary/PCDN](https://github.com/uselibrary/PCDN)
+- [@217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)
 - [@ConnersHua/RuleGo](https://github.com/ConnersHua/RuleGo)
 - [@jmdugan/blocklists](https://github.com/jmdugan/blocklists)
 
