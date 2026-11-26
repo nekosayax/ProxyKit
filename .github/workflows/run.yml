@@ -524,7 +524,7 @@ jobs:
         run: |
           titlecase() {
               case "$1" in
-                  adrules) echo "Ads" ;;
+                  adrules) echo "ADs" ;;
                   ai) echo "AI" ;;
                   apns) echo "APNs" ;;
                   apple) echo "Apple" ;;
