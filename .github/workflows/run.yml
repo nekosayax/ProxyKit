@@ -520,13 +520,77 @@ jobs:
           done
 
 
+      - name: Rename outputs to Title Case
+        run: |
+          titlecase() {
+              case "$1" in
+                  adrules) echo "Ads" ;;
+                  ai) echo "AI" ;;
+                  apns) echo "APNs" ;;
+                  apple) echo "Apple" ;;
+                  apple-cn) echo "AppleCN" ;;
+                  apple-proxy) echo "AppleProxy" ;;
+                  apple-tv) echo "AppleTV" ;;
+                  bilibili) echo "BiliBili" ;;
+                  cn) echo "CN" ;;
+                  cncidr) echo "CNIPs-noresolve" ;;
+                  cncidr-resolve) echo "CNIPs" ;;
+                  discord) echo "Discord" ;;
+                  disney) echo "Disney" ;;
+                  douyin) echo "DouYin" ;;
+                  facebook) echo "Facebook" ;;
+                  forum) echo "Forum" ;;
+                  games) echo "Games" ;;
+                  games-cn) echo "GamesCN" ;;
+                  gfw) echo "GFW" ;;
+                  gits) echo "GitHub" ;;
+                  google) echo "Google" ;;
+                  googlefcm) echo "GoogleFCM" ;;
+                  httpdns) echo "HTTPDNS" ;;
+                  instagram) echo "Instagram" ;;
+                  line) echo "Line" ;;
+                  netflix) echo "Netflix" ;;
+                  onedrive) echo "OneDrive" ;;
+                  paypal) echo "PayPal" ;;
+                  primevideo) echo "PrimeVideo" ;;
+                  private) echo "Private" ;;
+                  proxy) echo "Proxy" ;;
+                  spotify) echo "Spotify" ;;
+                  telegram) echo "Telegram" ;;
+                  threads) echo "Threads" ;;
+                  tiktok) echo "TikTok" ;;
+                  twitch) echo "Twitch" ;;
+                  twitter) echo "Twitter" ;;
+                  whatsapp) echo "WhatsApp" ;;
+                  youtube) echo "YouTube" ;;
+                  *) echo "$1" ;;
+              esac
+          }
+          mv egern Egern
+          mv surge Surge
+          mv loon Loon
+          mv quantumultx QuantumultX
+          mv meta Meta
+          for dir in Egern Surge Loon QuantumultX Meta Meta/domain Meta/ipcidr Meta/classical; do
+              for file in "$dir"/*; do
+                  [ -f "$file" ] || continue
+                  base=$(basename "$file")
+                  stem="${base%.*}"
+                  ext="${base##*.}"
+                  newstem=$(titlecase "$stem")
+                  if [ "$newstem" != "$stem" ]; then
+                      mv "$file" "$dir/${newstem}.${ext}"
+                  fi
+              done
+          done
+
       - name: Move files to push directory
         run: |
-          cp -r meta/ push/
-          cp -r surge/ push/
-          cp -r quantumultx/ push/
-          cp -r loon/ push/
-          cp -r egern/ push/
+          cp -r Meta/ push/
+          cp -r Surge/ push/
+          cp -r QuantumultX/ push/
+          cp -r Loon/ push/
+          cp -r Egern/ push/
 
       - name: Git push assets to "ruleset" branch
         run: |
