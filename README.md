@@ -291,259 +291,6 @@
     </tr>
 </table>
 
-### mihomo/clash.meta 类型拆分规则集目录
-
-<table>
-    <tr>
-        <th>Meta/domain</th>
-        <th>Meta/ipcidr</th>
-        <th>Meta/classical</th>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/ADs.mrs">[Meta/domain] ADs(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/ADs.list">[Meta/domain] ADs(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/ADs.mrs">[Meta/ipcidr] ADs(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/ADs.list">[Meta/ipcidr] ADs(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/classical/ADs.list">[Meta/classical] ADs(text)</a></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AI.mrs">[Meta/domain] AI(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AI.list">[Meta/domain] AI(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/APNs.mrs">[Meta/domain] APNs(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/APNs.list">[Meta/domain] APNs(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/APNs.mrs">[Meta/ipcidr] APNs(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/APNs.list">[Meta/ipcidr] APNs(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Apple.mrs">[Meta/domain] Apple(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Apple.list">[Meta/domain] Apple(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Apple.mrs">[Meta/ipcidr] Apple(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Apple.list">[Meta/ipcidr] Apple(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleCN.mrs">[Meta/domain] AppleCN(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleCN.list">[Meta/domain] AppleCN(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleProxy.mrs">[Meta/domain] AppleProxy(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleProxy.list">[Meta/domain] AppleProxy(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleTV.mrs">[Meta/domain] AppleTV(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleTV.list">[Meta/domain] AppleTV(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/BiliBili.mrs">[Meta/domain] BiliBili(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/BiliBili.list">[Meta/domain] BiliBili(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/BiliBili.mrs">[Meta/ipcidr] BiliBili(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/BiliBili.list">[Meta/ipcidr] BiliBili(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/CN.mrs">[Meta/domain] CN(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/CN.list">[Meta/domain] CN(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/CN.mrs">[Meta/ipcidr] CN(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/CN.list">[Meta/ipcidr] CN(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Discord.mrs">[Meta/domain] Discord(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Discord.list">[Meta/domain] Discord(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Disney.mrs">[Meta/domain] Disney(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Disney.list">[Meta/domain] Disney(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/DouYin.mrs">[Meta/domain] DouYin(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/DouYin.list">[Meta/domain] DouYin(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Facebook.mrs">[Meta/domain] Facebook(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Facebook.list">[Meta/domain] Facebook(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Facebook.mrs">[Meta/ipcidr] Facebook(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Facebook.list">[Meta/ipcidr] Facebook(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Forum.mrs">[Meta/domain] Forum(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Forum.list">[Meta/domain] Forum(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Games.mrs">[Meta/domain] Games(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Games.list">[Meta/domain] Games(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Games.mrs">[Meta/ipcidr] Games(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Games.list">[Meta/ipcidr] Games(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GamesCN.mrs">[Meta/domain] GamesCN(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GamesCN.list">[Meta/domain] GamesCN(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GFW.mrs">[Meta/domain] GFW(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GFW.list">[Meta/domain] GFW(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/GFW.mrs">[Meta/ipcidr] GFW(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/GFW.list">[Meta/ipcidr] GFW(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GitHub.mrs">[Meta/domain] GitHub(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GitHub.list">[Meta/domain] GitHub(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Google.mrs">[Meta/domain] Google(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Google.list">[Meta/domain] Google(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Google.mrs">[Meta/ipcidr] Google(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Google.list">[Meta/ipcidr] Google(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GoogleFCM.mrs">[Meta/domain] GoogleFCM(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GoogleFCM.list">[Meta/domain] GoogleFCM(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/GoogleFCM.mrs">[Meta/ipcidr] GoogleFCM(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/GoogleFCM.list">[Meta/ipcidr] GoogleFCM(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/HTTPDNS.mrs">[Meta/domain] HTTPDNS(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/HTTPDNS.list">[Meta/domain] HTTPDNS(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/HTTPDNS.mrs">[Meta/ipcidr] HTTPDNS(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/HTTPDNS.list">[Meta/ipcidr] HTTPDNS(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Instagram.mrs">[Meta/domain] Instagram(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Instagram.list">[Meta/domain] Instagram(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Line.mrs">[Meta/domain] Line(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Line.list">[Meta/domain] Line(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Line.mrs">[Meta/ipcidr] Line(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Line.list">[Meta/ipcidr] Line(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Netflix.mrs">[Meta/domain] Netflix(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Netflix.list">[Meta/domain] Netflix(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Netflix.mrs">[Meta/ipcidr] Netflix(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Netflix.list">[Meta/ipcidr] Netflix(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/OneDrive.mrs">[Meta/domain] OneDrive(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/OneDrive.list">[Meta/domain] OneDrive(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/PayPal.mrs">[Meta/domain] PayPal(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/PayPal.list">[Meta/domain] PayPal(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/PrimeVideo.mrs">[Meta/domain] PrimeVideo(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/PrimeVideo.list">[Meta/domain] PrimeVideo(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Private.mrs">[Meta/domain] Private(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Private.list">[Meta/domain] Private(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Private.mrs">[Meta/ipcidr] Private(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Private.list">[Meta/ipcidr] Private(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Proxy.mrs">[Meta/domain] Proxy(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Proxy.list">[Meta/domain] Proxy(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Proxy.mrs">[Meta/ipcidr] Proxy(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Proxy.list">[Meta/ipcidr] Proxy(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Spotify.mrs">[Meta/domain] Spotify(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Spotify.list">[Meta/domain] Spotify(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Spotify.mrs">[Meta/ipcidr] Spotify(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Spotify.list">[Meta/ipcidr] Spotify(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Telegram.mrs">[Meta/domain] Telegram(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Telegram.list">[Meta/domain] Telegram(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Telegram.mrs">[Meta/ipcidr] Telegram(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Telegram.list">[Meta/ipcidr] Telegram(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Threads.mrs">[Meta/domain] Threads(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Threads.list">[Meta/domain] Threads(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/TikTok.mrs">[Meta/domain] TikTok(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/TikTok.list">[Meta/domain] TikTok(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Twitch.mrs">[Meta/domain] Twitch(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Twitch.list">[Meta/domain] Twitch(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Twitch.mrs">[Meta/ipcidr] Twitch(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Twitch.list">[Meta/ipcidr] Twitch(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Twitter.mrs">[Meta/domain] Twitter(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Twitter.list">[Meta/domain] Twitter(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Twitter.mrs">[Meta/ipcidr] Twitter(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Twitter.list">[Meta/ipcidr] Twitter(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/WhatsApp.mrs">[Meta/domain] WhatsApp(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/WhatsApp.list">[Meta/domain] WhatsApp(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/WhatsApp.mrs">[Meta/ipcidr] WhatsApp(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/WhatsApp.list">[Meta/ipcidr] WhatsApp(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/YouTube.mrs">[Meta/domain] YouTube(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/YouTube.list">[Meta/domain] YouTube(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/YouTube.mrs">[Meta/ipcidr] YouTube(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/YouTube.list">[Meta/ipcidr] YouTube(text)</a></td>
-        <td></td>
-    </tr>
-</table>
-
 ## 规则说明
 
 对支持 `no-resolve` 参数的代理工具规则，默认会携带 `no-resolve` 参数，而文件名以 '-resolve' 结尾的规则集会去掉 `no-resolve` 参数
@@ -879,6 +626,259 @@
   </tbody>
 </table>
 
+
+## mihomo/clash.meta 类型拆分规则集目录
+
+<table>
+    <tr>
+        <th>Meta/domain</th>
+        <th>Meta/ipcidr</th>
+        <th>Meta/classical</th>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/ADs.mrs">[Meta/domain] ADs(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/ADs.list">[Meta/domain] ADs(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/ADs.mrs">[Meta/ipcidr] ADs(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/ADs.list">[Meta/ipcidr] ADs(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/classical/ADs.list">[Meta/classical] ADs(text)</a></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AI.mrs">[Meta/domain] AI(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AI.list">[Meta/domain] AI(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/APNs.mrs">[Meta/domain] APNs(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/APNs.list">[Meta/domain] APNs(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/APNs.mrs">[Meta/ipcidr] APNs(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/APNs.list">[Meta/ipcidr] APNs(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Apple.mrs">[Meta/domain] Apple(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Apple.list">[Meta/domain] Apple(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Apple.mrs">[Meta/ipcidr] Apple(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Apple.list">[Meta/ipcidr] Apple(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleCN.mrs">[Meta/domain] AppleCN(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleCN.list">[Meta/domain] AppleCN(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleProxy.mrs">[Meta/domain] AppleProxy(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleProxy.list">[Meta/domain] AppleProxy(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleTV.mrs">[Meta/domain] AppleTV(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AppleTV.list">[Meta/domain] AppleTV(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/BiliBili.mrs">[Meta/domain] BiliBili(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/BiliBili.list">[Meta/domain] BiliBili(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/BiliBili.mrs">[Meta/ipcidr] BiliBili(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/BiliBili.list">[Meta/ipcidr] BiliBili(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/CN.mrs">[Meta/domain] CN(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/CN.list">[Meta/domain] CN(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/CN.mrs">[Meta/ipcidr] CN(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/CN.list">[Meta/ipcidr] CN(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Discord.mrs">[Meta/domain] Discord(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Discord.list">[Meta/domain] Discord(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Disney.mrs">[Meta/domain] Disney(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Disney.list">[Meta/domain] Disney(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/DouYin.mrs">[Meta/domain] DouYin(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/DouYin.list">[Meta/domain] DouYin(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Facebook.mrs">[Meta/domain] Facebook(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Facebook.list">[Meta/domain] Facebook(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Facebook.mrs">[Meta/ipcidr] Facebook(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Facebook.list">[Meta/ipcidr] Facebook(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Forum.mrs">[Meta/domain] Forum(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Forum.list">[Meta/domain] Forum(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Games.mrs">[Meta/domain] Games(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Games.list">[Meta/domain] Games(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Games.mrs">[Meta/ipcidr] Games(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Games.list">[Meta/ipcidr] Games(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GamesCN.mrs">[Meta/domain] GamesCN(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GamesCN.list">[Meta/domain] GamesCN(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GFW.mrs">[Meta/domain] GFW(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GFW.list">[Meta/domain] GFW(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/GFW.mrs">[Meta/ipcidr] GFW(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/GFW.list">[Meta/ipcidr] GFW(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GitHub.mrs">[Meta/domain] GitHub(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GitHub.list">[Meta/domain] GitHub(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Google.mrs">[Meta/domain] Google(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Google.list">[Meta/domain] Google(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Google.mrs">[Meta/ipcidr] Google(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Google.list">[Meta/ipcidr] Google(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GoogleFCM.mrs">[Meta/domain] GoogleFCM(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/GoogleFCM.list">[Meta/domain] GoogleFCM(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/GoogleFCM.mrs">[Meta/ipcidr] GoogleFCM(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/GoogleFCM.list">[Meta/ipcidr] GoogleFCM(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/HTTPDNS.mrs">[Meta/domain] HTTPDNS(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/HTTPDNS.list">[Meta/domain] HTTPDNS(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/HTTPDNS.mrs">[Meta/ipcidr] HTTPDNS(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/HTTPDNS.list">[Meta/ipcidr] HTTPDNS(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Instagram.mrs">[Meta/domain] Instagram(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Instagram.list">[Meta/domain] Instagram(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Line.mrs">[Meta/domain] Line(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Line.list">[Meta/domain] Line(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Line.mrs">[Meta/ipcidr] Line(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Line.list">[Meta/ipcidr] Line(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Netflix.mrs">[Meta/domain] Netflix(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Netflix.list">[Meta/domain] Netflix(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Netflix.mrs">[Meta/ipcidr] Netflix(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Netflix.list">[Meta/ipcidr] Netflix(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/OneDrive.mrs">[Meta/domain] OneDrive(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/OneDrive.list">[Meta/domain] OneDrive(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/PayPal.mrs">[Meta/domain] PayPal(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/PayPal.list">[Meta/domain] PayPal(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/PrimeVideo.mrs">[Meta/domain] PrimeVideo(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/PrimeVideo.list">[Meta/domain] PrimeVideo(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Private.mrs">[Meta/domain] Private(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Private.list">[Meta/domain] Private(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Private.mrs">[Meta/ipcidr] Private(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Private.list">[Meta/ipcidr] Private(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Proxy.mrs">[Meta/domain] Proxy(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Proxy.list">[Meta/domain] Proxy(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Proxy.mrs">[Meta/ipcidr] Proxy(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Proxy.list">[Meta/ipcidr] Proxy(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Spotify.mrs">[Meta/domain] Spotify(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Spotify.list">[Meta/domain] Spotify(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Spotify.mrs">[Meta/ipcidr] Spotify(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Spotify.list">[Meta/ipcidr] Spotify(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Telegram.mrs">[Meta/domain] Telegram(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Telegram.list">[Meta/domain] Telegram(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Telegram.mrs">[Meta/ipcidr] Telegram(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Telegram.list">[Meta/ipcidr] Telegram(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Threads.mrs">[Meta/domain] Threads(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Threads.list">[Meta/domain] Threads(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/TikTok.mrs">[Meta/domain] TikTok(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/TikTok.list">[Meta/domain] TikTok(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Twitch.mrs">[Meta/domain] Twitch(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Twitch.list">[Meta/domain] Twitch(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Twitch.mrs">[Meta/ipcidr] Twitch(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Twitch.list">[Meta/ipcidr] Twitch(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Twitter.mrs">[Meta/domain] Twitter(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/Twitter.list">[Meta/domain] Twitter(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Twitter.mrs">[Meta/ipcidr] Twitter(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/Twitter.list">[Meta/ipcidr] Twitter(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/WhatsApp.mrs">[Meta/domain] WhatsApp(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/WhatsApp.list">[Meta/domain] WhatsApp(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/WhatsApp.mrs">[Meta/ipcidr] WhatsApp(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/WhatsApp.list">[Meta/ipcidr] WhatsApp(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/YouTube.mrs">[Meta/domain] YouTube(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/YouTube.list">[Meta/domain] YouTube(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/YouTube.mrs">[Meta/ipcidr] YouTube(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/YouTube.list">[Meta/ipcidr] YouTube(text)</a></td>
+        <td></td>
+    </tr>
+</table>
 
 ## 致谢
 
