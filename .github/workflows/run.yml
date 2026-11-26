@@ -156,11 +156,9 @@ jobs:
           tr -d '\r' < 'download/surge/adguard-chinese.txt' | grep -oE '^\|\|[A-Za-z0-9.:-]+\^$' | sed -E 's/^\|\|//; s/\^$//' | sort -u > tmp_plain.list
           tr -d '\r' < 'download/surge/adguard-chinese.txt' | grep -oE '^@@\|\|[A-Za-z0-9.:-]+[\^/]' | sed -E 's/^@@\|\|//; s/[\^/]$//' | sort -u > tmp_exc.list
           grep -vxF -f tmp_exc.list tmp_plain.list | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adguard-chinese.list'
-          rm -f tmp_plain.list tmp_exc.list
           tr -d '\r' < 'download/surge/adblock_lite.txt' | grep -oE '^\|\|[A-Za-z0-9.:-]+\^$' | sed -E 's/^\|\|//; s/\^$//' | sort -u > tmp_lite_plain.list
           tr -d '\r' < 'download/surge/adblock_lite.txt' | grep -oE '^@@\|\|[A-Za-z0-9.:-]+[\^/]' | sed -E 's/^@@\|\|//; s/[\^/]$//' | sort -u > tmp_lite_exc.list
           grep -vxF -f tmp_lite_exc.list tmp_lite_plain.list | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adblock_lite.list'
-          rm -f tmp_lite_plain.list tmp_lite_exc.list
 
       - name: Download special ruleset
         run: |
@@ -253,6 +251,13 @@ jobs:
               'download/surge/adblock_lite.list' \
               'custom/pcdn.list' \
           > meta/adrules.list
+          # Subtract @@ exception domains (union of AdGuard + Lite) from the merged list:
+          # 1. exact matches (any line type); 2. DOMAIN-SUFFIX lines that are a parent of a @@ domain
+          cat tmp_exc.list tmp_lite_exc.list | sort -u > tmp_all_exc.list
+          awk '{ n=split($0, p, "."); for (i=2; i<=n-1; i++) { s=p[i]; for (j=i+1; j<=n; j++) s=s"."p[j]; print s } }' tmp_all_exc.list | sort -u > tmp_exc_parents.list
+          awk -F, 'NR==FNR { exc[$1]=1; next } !($2 in exc)' tmp_all_exc.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
+          awk -F, 'NR==FNR { par[$1]=1; next } !($1=="DOMAIN-SUFFIX" && ($2 in par))' tmp_exc_parents.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
+          rm -f tmp_plain.list tmp_exc.list tmp_lite_plain.list tmp_lite_exc.list tmp_all_exc.list tmp_exc_parents.list tmp_adrules.list
 
       - name: Merge apple-proxy file
         run: |
