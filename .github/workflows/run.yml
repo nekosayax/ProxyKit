@@ -152,7 +152,10 @@ jobs:
               awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
           done
 
-          grep -oE '^\|\|[A-Za-z0-9.:-]+\^' 'download/surge/adguard-chinese.txt' | sed -E 's/^\|\|//; s/\^$//' | sort -u | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adguard-chinese.list'
+          tr -d '\r' < 'download/surge/adguard-chinese.txt' | grep -oE '^\|\|[A-Za-z0-9.:-]+\^$' | sed -E 's/^\|\|//; s/\^$//' | sort -u > tmp_plain.list
+          tr -d '\r' < 'download/surge/adguard-chinese.txt' | grep -oE '^@@\|\|[A-Za-z0-9.:-]+[\^/]' | sed -E 's/^@@\|\|//; s/[\^/]$//' | sort -u > tmp_exc.list
+          grep -vxF -f tmp_exc.list tmp_plain.list | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adguard-chinese.list'
+          rm -f tmp_plain.list tmp_exc.list
 
       - name: Download special ruleset
         run: |
