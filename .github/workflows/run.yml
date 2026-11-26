@@ -140,7 +140,7 @@ jobs:
               'AWAvenue.list https://github.com/TG-Twilight/AWAvenue-Ads-Rule/raw/refs/heads/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list'
               'HTTPDNS.list https://github.com/VirgilClyne/GetSomeFries/raw/refs/heads/main/ruleset/HTTPDNS.Block.list'
               'PCDN.list https://github.com/uselibrary/PCDN/raw/refs/heads/main/pcdn.list'
-              'easylistchina.txt https://easylist-downloads.adblockplus.org/easylistchina.txt'
+              'adguard-chinese.txt https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_224_Chinese/filter.txt'
           )
 
           for file in "${files[@]}"; do
@@ -152,7 +152,7 @@ jobs:
               awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
           done
 
-          grep -oE '^\|\|[A-Za-z0-9.:-]+\^' 'download/surge/easylistchina.txt' | sed -E 's/^\|\|//; s/\^$//' | sort -u | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/easylistchina.list'
+          grep -oE '^\|\|[A-Za-z0-9.:-]+\^' 'download/surge/adguard-chinese.txt' | sed -E 's/^\|\|//; s/\^$//' | sort -u | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adguard-chinese.list'
 
       - name: Download special ruleset
         run: |
@@ -241,7 +241,7 @@ jobs:
         run: |
           cat 'download/surge/AWAvenue.list' \
               'download/surge/PCDN.list' \
-              'download/surge/easylistchina.list' \
+              'download/surge/adguard-chinese.list' \
               'custom/pcdn.list' \
           > meta/adrules.list
 
