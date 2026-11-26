@@ -12,10 +12,10 @@
 
 每天早上 7:30（北京时间 UTC+8）自动构建，保持规则最新
 
-收集于互联网，面向 mihomo/clash.meta、surge、loon、quantumultx 和 egern 多个代理工具的定制 [规则集](https://github.com/nekosayax/rule-set/tree/ruleset)
+收集于互联网，面向 mihomo/clash.meta、Surge、Loon、QuantumultX 和 Egern 多个代理工具的定制 [规则集](https://github.com/nekosayax/rule-set/tree/ruleset)
 
 - **[规则说明](#规则说明)**
-- **[surge、loon、quantumultx、egern 和 mihomo/clash.meta 完整规则集目录](#surgeloonquantumultxegern-和-mihomoclashmeta-完整规则集目录)**
+- **[Surge、Loon、QuantumultX、Egern 和 mihomo/clash.meta 完整规则集目录](#surgeloonquantumultxegern-和-mihomoclashmeta-完整规则集目录)**
 - **[mihomo/clash.meta 类型拆分规则集目录](#mihomoclashmeta-类型拆分规则集目录)**
 
 ## 项目背景
@@ -31,29 +31,29 @@ surge，loon 等支持 DOMAIN-SET 的 iOS 端代理工具，目前在使用 RULE
 在 mihomo/clash.meta 的 classical 目录中，是排除了 domain 和 ipcidr 类型后的其余规则，非必要不创建
 
 ```
-meta/
-   ├── adrules.list
+Meta/
+   ├── Ads.list
    ├── domain/
-   │      ├──adrules.mrs
-   │      └──adrules.list
+   │      ├──Ads.mrs
+   │      └──Ads.list
    ├── ipcidr/
-   │      ├──adrules.mrs
-   │      └──adrules.list
+   │      ├──Ads.mrs
+   │      └──Ads.list
    └── classical/
-          └──adrules.list
+          └──Ads.list
 
 
-surge/
-   └── adrules.list
+Surge/
+   └── Ads.list
 
-loon/
-   └── adrules.list
+Loon/
+   └── Ads.list
 
-quantumultx/
-   └── adrules.list
+QuantumultX/
+   └── Ads.list
 
-egern/
-   └── adrules.yaml
+Egern/
+   └── Ads.yaml
 ```
 
 ## 规则说明
@@ -69,7 +69,7 @@ egern/
   </thead>
   <tbody>
     <tr>
-      <td><code>adrules</code></td>
+      <td><code>Ads</code></td>
       <td>广告屏蔽规则
       <br> 规则源:
       <a href="https://github.com/TG-Twilight/AWAvenue-Ads-Rule">@TG-Twilight/AWAvenue-Ads-Rule</a>
@@ -77,7 +77,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>ai</code></td>
+      <td><code>AI</code></td>
       <td> AI 规则集合 <br> 包含 OpenAI， Gemini，Copilot，Claude，Apple Intelligence，Groq，Perplexity，xAI，Cursor 等
       <br> 规则源:
       <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
@@ -87,14 +87,14 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>apns</code></td>
+      <td><code>APNs</code></td>
       <td>Apple Push Notification Service 苹果推送服务
       <br> 规则源:
       <a href="https://github.com/nekosayax/rule-set/">手动维护</a>
       </td>
     </tr>
     <tr>
-      <td><code>apple</code></td>
+      <td><code>Apple</code></td>
       <td>Apple 服务
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -102,7 +102,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>apple-cn</code></td>
+      <td><code>AppleCN</code></td>
       <td>Apple 在中国大陆备案的规则列表
       <br> 规则源:
       <a href="https://github.com/felixonmars/dnsmasq-china-list">@felixonmars/dnsmasq-china-list</a>
@@ -110,7 +110,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>apple-proxy</code></td>
+      <td><code>AppleProxy</code></td>
       <td>Apple 在中国大陆需要代理的规则列表
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -118,7 +118,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>apple-tv</code></td>
+      <td><code>AppleTV</code></td>
       <td>Apple TV 流媒体平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -126,7 +126,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>bilibili</code></td>
+      <td><code>BiliBili</code></td>
       <td>哔哩哔哩动漫
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -134,7 +134,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>cn</code></td>
+      <td><code>CN</code></td>
       <td>中国大陆域名
       <br> 不包含跨国网络服务提供商(如 Microsoft Apple 等)在中国大陆可直连的域名
       <br> 规则源:
@@ -143,21 +143,21 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>cncidr</code></td>
+      <td><code>CNIPs-noresolve</code></td>
       <td>中国大陆 IP 地址
       <br> 规则源:
       <a href="https://github.com/NobyDa/geoip">@NobyDa/geoip</a>
       </td>
     </tr>
     <tr>
-      <td><code>cncidr-resolve</code></td>
+      <td><code>CNIPs</code></td>
       <td>中国大陆 IP 地址去除 no-resolve 参数
       <br> 规则源:
       <a href="https://github.com/NobyDa/geoip">@NobyDa/geoip</a>
       </td>
     </tr>
     <tr>
-      <td><code>discord</code></td>
+      <td><code>Discord</code></td>
       <td>Discord 社区聊天平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -165,7 +165,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>disney</code></td>
+      <td><code>Disney</code></td>
       <td>迪士尼 视频流媒体平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -173,7 +173,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>douyin</code></td>
+      <td><code>DouYin</code></td>
       <td>抖音短视频平台
       <br> 规则源:
       <a href="https://github.com/LM-Firefly/Rules">@LM-Firefly/Rules</a>
@@ -181,7 +181,7 @@ egern/
       </td>
     </tr>
         <tr>
-      <td><code>facebook</code></td>
+      <td><code>Facebook</code></td>
       <td>Facebook 社交平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -189,7 +189,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>forum</code></td>
+      <td><code>Forum</code></td>
       <td>国外常见论坛平台
       <br> 包括 Reddit，V2EX，Quora，PTT，4chan 等
       <br> 规则源:
@@ -198,7 +198,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>games</code></td>
+      <td><code>Games</code></td>
       <td>游戏平台、游戏下载规则列表
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -207,7 +207,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>games-cn</code></td>
+      <td><code>GamesCN</code></td>
       <td>游戏平台、游戏下载在中国大陆可直连的规则列表
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -215,7 +215,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>gfw</code></td>
+      <td><code>GFW</code></td>
       <td>被 GFW 屏蔽的域名列表
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -223,7 +223,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>gits</code></td>
+      <td><code>GitHub</code></td>
       <td>Git仓库规则集合 <br> 包含 GitHub，GitLab，Gitee，GitBook
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -231,7 +231,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>google</code></td>
+      <td><code>Google</code></td>
       <td> Google 谷歌服务
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -239,7 +239,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>googlefcm</code></td>
+      <td><code>GoogleFCM</code></td>
       <td>Google Firebase Cloud Messaging 谷歌推送服务
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -247,7 +247,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>httpdns</code></td>
+      <td><code>HTTPDNS</code></td>
       <td>需要屏蔽的 HTTPDNS 列表
       <br> 规则源:
       <a href="https://github.com/VirgilClyne/GetSomeFries">@VirgilClyne/GetSomeFries</a>
@@ -255,7 +255,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>instagram</code></td>
+      <td><code>Instagram</code></td>
       <td>Instagram 照片分享社交平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -263,7 +263,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>line</code></td>
+      <td><code>Line</code></td>
       <td>Line 即时通讯软件
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -271,7 +271,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>netflix</code></td>
+      <td><code>Netflix</code></td>
       <td>Netflix 视频流媒体平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -279,7 +279,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>onedrive</code></td>
+      <td><code>OneDrive</code></td>
       <td>OneDrive 网盘
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -287,7 +287,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>paypal</code></td>
+      <td><code>PayPal</code></td>
       <td>PayPal 在线支付与转账平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -295,7 +295,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>primevideo</code></td>
+      <td><code>PrimeVideo</code></td>
       <td>PrimeVideo 视频流媒体平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -303,7 +303,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>private</code></td>
+      <td><code>Private</code></td>
       <td>私有网络地址
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -311,7 +311,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>proxy</code></td>
+      <td><code>Proxy</code></td>
       <td>国外需要代理的域名
       <br> 规则源:
       <a href="https://github.com/SukkaW/Surge">@SukkaW/Surge</a>
@@ -322,7 +322,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>spotify</code></td>
+      <td><code>Spotify</code></td>
       <td>Spotify 音乐流媒体平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -330,7 +330,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>telegram</code></td>
+      <td><code>Telegram</code></td>
       <td>Telegram 即时通讯软件
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -338,7 +338,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>threads</code></td>
+      <td><code>Threads</code></td>
       <td>Threads 社交平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -346,7 +346,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>tiktok</code></td>
+      <td><code>TikTok</code></td>
       <td>TikTok 短视频平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -355,7 +355,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>twitch</code></td>
+      <td><code>Twitch</code></td>
       <td>Twitch 直播平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -363,7 +363,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>twitter</code></td>
+      <td><code>Twitter</code></td>
       <td>Twitter 社交平台
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -371,7 +371,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>whatsapp</code></td>
+      <td><code>WhatsApp</code></td>
       <td>WhatsApp 即时通讯软件
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -379,7 +379,7 @@ egern/
       </td>
     </tr>
     <tr>
-      <td><code>youtube</code></td>
+      <td><code>YouTube</code></td>
       <td>YouTube 视频网站
       <br> 规则源:
       <a href="https://github.com/blackmatrix7/ios_rule_script">@blackmatrix7/ios_rule_script</a>
@@ -392,7 +392,7 @@ egern/
 
 ## 规则目录
 
-### surge、loon、quantumultx、egern 和 mihomo/clash.meta 完整规则集目录
+### Surge、Loon、QuantumultX、Egern 和 mihomo/clash.meta 完整规则集目录
 
 <table>
     <tr>
@@ -403,277 +403,277 @@ egern/
         <th>Meta</th>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/adrules.list">[surge] adrules</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/adrules.list">[Loon] adrules</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/adrules.list">[QuantumultX] adrules</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/adrules.yaml">[Egern] adrules</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/adrules.list">[Meta] adrules</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Ads.list">[Surge] Ads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Ads.list">[Loon] Ads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Ads.list">[QuantumultX] Ads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Ads.yaml">[Egern] Ads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Ads.list">[Meta] Ads</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/ai.list">[surge] ai</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/ai.list">[Loon] ai</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/ai.list">[QuantumultX] ai</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/ai.yaml">[Egern] ai</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ai.list">[Meta] ai</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/AI.list">[Surge] AI</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/AI.list">[Loon] AI</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/AI.list">[QuantumultX] AI</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/AI.yaml">[Egern] AI</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/AI.list">[Meta] AI</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/apns.list">[surge] apns</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/apns.list">[Loon] apns</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/apns.list">[QuantumultX] apns</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/apns.yaml">[Egern] apns</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/apns.list">[Meta] apns</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/APNs.list">[Surge] APNs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/APNs.list">[Loon] APNs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/APNs.list">[QuantumultX] APNs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/APNs.yaml">[Egern] APNs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/APNs.list">[Meta] APNs</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/apple.list">[surge] apple</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/apple.list">[Loon] apple</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/apple.list">[QuantumultX] apple</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/apple.yaml">[Egern] apple</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/apple.list">[Meta] apple</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Apple.list">[Surge] Apple</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Apple.list">[Loon] Apple</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Apple.list">[QuantumultX] Apple</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Apple.yaml">[Egern] Apple</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Apple.list">[Meta] Apple</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/apple-cn.list">[surge] apple-cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/apple-cn.list">[Loon] apple-cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/apple-cn.list">[QuantumultX] apple-cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/apple-cn.yaml">[Egern] apple-cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/apple-cn.list">[Meta] apple-cn</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/AppleCN.list">[Surge] AppleCN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/AppleCN.list">[Loon] AppleCN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/AppleCN.list">[QuantumultX] AppleCN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/AppleCN.yaml">[Egern] AppleCN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/AppleCN.list">[Meta] AppleCN</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/apple-proxy.list">[surge] apple-proxy</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/apple-proxy.list">[Loon] apple-proxy</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/apple-proxy.list">[QuantumultX] apple-proxy</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/apple-proxy.yaml">[Egern] apple-proxy</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/apple-proxy.list">[Meta] apple-proxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/AppleProxy.list">[Surge] AppleProxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/AppleProxy.list">[Loon] AppleProxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/AppleProxy.list">[QuantumultX] AppleProxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/AppleProxy.yaml">[Egern] AppleProxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/AppleProxy.list">[Meta] AppleProxy</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/apple-tv.list">[surge] apple-tv</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/apple-tv.list">[Loon] apple-tv</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/apple-tv.list">[QuantumultX] apple-tv</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/apple-tv.yaml">[Egern] apple-tv</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/apple-tv.list">[Meta] apple-tv</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/AppleTV.list">[Surge] AppleTV</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/AppleTV.list">[Loon] AppleTV</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/AppleTV.list">[QuantumultX] AppleTV</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/AppleTV.yaml">[Egern] AppleTV</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/AppleTV.list">[Meta] AppleTV</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/bilibili.list">[surge] bilibili</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/bilibili.list">[Loon] bilibili</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/bilibili.list">[QuantumultX] bilibili</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/bilibili.yaml">[Egern] bilibili</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/bilibili.list">[Meta] bilibili</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/BiliBili.list">[Surge] BiliBili</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/BiliBili.list">[Loon] BiliBili</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/BiliBili.list">[QuantumultX] BiliBili</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/BiliBili.yaml">[Egern] BiliBili</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/BiliBili.list">[Meta] BiliBili</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/cn.list">[surge] cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/cn.list">[Loon] cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/cn.list">[QuantumultX] cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/cn.yaml">[Egern] cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/cn.list">[Meta] cn</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/CN.list">[Surge] CN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/CN.list">[Loon] CN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/CN.list">[QuantumultX] CN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/CN.yaml">[Egern] CN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/CN.list">[Meta] CN</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/cncidr.list">[surge] cncidr</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/cncidr.list">[Loon] cncidr</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/cncidr.list">[QuantumultX] cncidr</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/cncidr.yaml">[Egern] cncidr</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/cncidr.list">[Meta] cncidr</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/CNIPs-noresolve.list">[Surge] CNIPs-noresolve</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/CNIPs-noresolve.list">[Loon] CNIPs-noresolve</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/CNIPs-noresolve.list">[QuantumultX] CNIPs-noresolve</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/CNIPs-noresolve.yaml">[Egern] CNIPs-noresolve</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/CNIPs-noresolve.list">[Meta] CNIPs-noresolve</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/cncidr-resolve.list">[surge] cncidr-resolve</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/cncidr-resolve.list">[Loon] cncidr-resolve</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/CNIPs.list">[Surge] CNIPs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/CNIPs.list">[Loon] CNIPs</a></td>
         <td></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/cncidr-resolve.yaml">[Egern] cncidr-resolve</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/cncidr-resolve.list">[Meta] cncidr-resolve</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/CNIPs.yaml">[Egern] CNIPs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/CNIPs.list">[Meta] CNIPs</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/discord.list">[surge] discord</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/discord.list">[Loon] discord</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/discord.list">[QuantumultX] discord</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/discord.yaml">[Egern] discord</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/discord.list">[Meta] discord</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Discord.list">[Surge] Discord</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Discord.list">[Loon] Discord</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Discord.list">[QuantumultX] Discord</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Discord.yaml">[Egern] Discord</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Discord.list">[Meta] Discord</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/disney.list">[surge] disney</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/disney.list">[Loon] disney</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/disney.list">[QuantumultX] disney</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/disney.yaml">[Egern] disney</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/disney.list">[Meta] disney</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Disney.list">[Surge] Disney</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Disney.list">[Loon] Disney</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Disney.list">[QuantumultX] Disney</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Disney.yaml">[Egern] Disney</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Disney.list">[Meta] Disney</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/douyin.list">[surge] douyin</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/douyin.list">[Loon] douyin</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/douyin.list">[QuantumultX] douyin</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/douyin.yaml">[Egern] douyin</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/douyin.list">[Meta] douyin</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/DouYin.list">[Surge] DouYin</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/DouYin.list">[Loon] DouYin</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/DouYin.list">[QuantumultX] DouYin</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/DouYin.yaml">[Egern] DouYin</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/DouYin.list">[Meta] DouYin</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/facebook.list">[surge] facebook</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/facebook.list">[Loon] facebook</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/facebook.list">[QuantumultX] facebook</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/facebook.yaml">[Egern] facebook</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/facebook.list">[Meta] facebook</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Facebook.list">[Surge] Facebook</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Facebook.list">[Loon] Facebook</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Facebook.list">[QuantumultX] Facebook</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Facebook.yaml">[Egern] Facebook</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Facebook.list">[Meta] Facebook</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/forum.list">[surge] forum</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/forum.list">[Loon] forum</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/forum.list">[QuantumultX] forum</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/forum.yaml">[Egern] forum</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/forum.list">[Meta] forum</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Forum.list">[Surge] Forum</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Forum.list">[Loon] Forum</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Forum.list">[QuantumultX] Forum</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Forum.yaml">[Egern] Forum</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Forum.list">[Meta] Forum</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/games.list">[surge] games</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/games.list">[Loon] games</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/games.list">[QuantumultX] games</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/games.yaml">[Egern] games</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/games.list">[Meta] games</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Games.list">[Surge] Games</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Games.list">[Loon] Games</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Games.list">[QuantumultX] Games</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Games.yaml">[Egern] Games</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Games.list">[Meta] Games</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/games-cn.list">[surge] games-cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/games-cn.list">[Loon] games-cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/games-cn.list">[QuantumultX] games-cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/games-cn.yaml">[Egern] games-cn</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/games-cn.list">[Meta] games-cn</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/GamesCN.list">[Surge] GamesCN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/GamesCN.list">[Loon] GamesCN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/GamesCN.list">[QuantumultX] GamesCN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/GamesCN.yaml">[Egern] GamesCN</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/GamesCN.list">[Meta] GamesCN</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/gfw.list">[surge] gfw</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/gfw.list">[Loon] gfw</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/gfw.list">[QuantumultX] gfw</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/gfw.yaml">[Egern] gfw</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/gfw.list">[Meta] gfw</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/GFW.list">[Surge] GFW</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/GFW.list">[Loon] GFW</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/GFW.list">[QuantumultX] GFW</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/GFW.yaml">[Egern] GFW</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/GFW.list">[Meta] GFW</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/gits.list">[surge] gits</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/gits.list">[Loon] gits</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/gits.list">[QuantumultX] gits</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/gits.yaml">[Egern] gits</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/gits.list">[Meta] gits</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/GitHub.list">[Surge] GitHub</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/GitHub.list">[Loon] GitHub</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/GitHub.list">[QuantumultX] GitHub</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/GitHub.yaml">[Egern] GitHub</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/GitHub.list">[Meta] GitHub</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/google.list">[surge] google</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/google.list">[Loon] google</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/google.list">[QuantumultX] google</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/google.yaml">[Egern] google</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/google.list">[Meta] google</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Google.list">[Surge] Google</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Google.list">[Loon] Google</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Google.list">[QuantumultX] Google</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Google.yaml">[Egern] Google</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Google.list">[Meta] Google</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/googlefcm.list">[surge] googlefcm</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/googlefcm.list">[Loon] googlefcm</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/googlefcm.list">[QuantumultX] googlefcm</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/googlefcm.yaml">[Egern] googlefcm</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/googlefcm.list">[Meta] googlefcm</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/GoogleFCM.list">[Surge] GoogleFCM</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/GoogleFCM.list">[Loon] GoogleFCM</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/GoogleFCM.list">[QuantumultX] GoogleFCM</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/GoogleFCM.yaml">[Egern] GoogleFCM</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/GoogleFCM.list">[Meta] GoogleFCM</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/httpdns.list">[surge] httpdns</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/httpdns.list">[Loon] httpdns</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/httpdns.list">[QuantumultX] httpdns</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/httpdns.yaml">[Egern] httpdns</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/httpdns.list">[Meta] httpdns</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/HTTPDNS.list">[Surge] HTTPDNS</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/HTTPDNS.list">[Loon] HTTPDNS</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/HTTPDNS.list">[QuantumultX] HTTPDNS</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/HTTPDNS.yaml">[Egern] HTTPDNS</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/HTTPDNS.list">[Meta] HTTPDNS</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/instagram.list">[surge] instagram</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/instagram.list">[Loon] instagram</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/instagram.list">[QuantumultX] instagram</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/instagram.yaml">[Egern] instagram</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/instagram.list">[Meta] instagram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Instagram.list">[Surge] Instagram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Instagram.list">[Loon] Instagram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Instagram.list">[QuantumultX] Instagram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Instagram.yaml">[Egern] Instagram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Instagram.list">[Meta] Instagram</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/line.list">[surge] line</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/line.list">[Loon] line</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/line.list">[QuantumultX] line</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/line.yaml">[Egern] line</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/line.list">[Meta] line</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Line.list">[Surge] Line</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Line.list">[Loon] Line</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Line.list">[QuantumultX] Line</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Line.yaml">[Egern] Line</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Line.list">[Meta] Line</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/netflix.list">[surge] netflix</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/netflix.list">[Loon] netflix</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/netflix.list">[QuantumultX] netflix</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/netflix.yaml">[Egern] netflix</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/netflix.list">[Meta] netflix</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Netflix.list">[Surge] Netflix</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Netflix.list">[Loon] Netflix</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Netflix.list">[QuantumultX] Netflix</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Netflix.yaml">[Egern] Netflix</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Netflix.list">[Meta] Netflix</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/onedrive.list">[surge] onedrive</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/onedrive.list">[Loon] onedrive</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/onedrive.list">[QuantumultX] onedrive</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/onedrive.yaml">[Egern] onedrive</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/onedrive.list">[Meta] onedrive</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/OneDrive.list">[Surge] OneDrive</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/OneDrive.list">[Loon] OneDrive</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/OneDrive.list">[QuantumultX] OneDrive</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/OneDrive.yaml">[Egern] OneDrive</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/OneDrive.list">[Meta] OneDrive</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/paypal.list">[surge] paypal</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/paypal.list">[Loon] paypal</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/paypal.list">[QuantumultX] paypal</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/paypal.yaml">[Egern] paypal</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/paypal.list">[Meta] paypal</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/PayPal.list">[Surge] PayPal</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/PayPal.list">[Loon] PayPal</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/PayPal.list">[QuantumultX] PayPal</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/PayPal.yaml">[Egern] PayPal</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/PayPal.list">[Meta] PayPal</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/primevideo.list">[surge] primevideo</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/primevideo.list">[Loon] primevideo</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/primevideo.list">[QuantumultX] primevideo</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/primevideo.yaml">[Egern] primevideo</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/primevideo.list">[Meta] primevideo</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/PrimeVideo.list">[Surge] PrimeVideo</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/PrimeVideo.list">[Loon] PrimeVideo</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/PrimeVideo.list">[QuantumultX] PrimeVideo</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/PrimeVideo.yaml">[Egern] PrimeVideo</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/PrimeVideo.list">[Meta] PrimeVideo</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/private.list">[surge] private</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/private.list">[Loon] private</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/private.list">[QuantumultX] private</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/private.yaml">[Egern] private</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/private.list">[Meta] private</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Private.list">[Surge] Private</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Private.list">[Loon] Private</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Private.list">[QuantumultX] Private</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Private.yaml">[Egern] Private</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Private.list">[Meta] Private</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/proxy.list">[surge] proxy</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/proxy.list">[Loon] proxy</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/proxy.list">[QuantumultX] proxy</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/proxy.yaml">[Egern] proxy</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/proxy.list">[Meta] proxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Proxy.list">[Surge] Proxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Proxy.list">[Loon] Proxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Proxy.list">[QuantumultX] Proxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Proxy.yaml">[Egern] Proxy</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Proxy.list">[Meta] Proxy</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/spotify.list">[surge] spotify</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/spotify.list">[Loon] spotify</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/spotify.list">[QuantumultX] spotify</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/spotify.yaml">[Egern] spotify</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/spotify.list">[Meta] spotify</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Spotify.list">[Surge] Spotify</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Spotify.list">[Loon] Spotify</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Spotify.list">[QuantumultX] Spotify</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Spotify.yaml">[Egern] Spotify</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Spotify.list">[Meta] Spotify</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/telegram.list">[surge] telegram</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/telegram.list">[Loon] telegram</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/telegram.list">[QuantumultX] telegram</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/telegram.yaml">[Egern] telegram</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/telegram.list">[Meta] telegram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Telegram.list">[Surge] Telegram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Telegram.list">[Loon] Telegram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Telegram.list">[QuantumultX] Telegram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Telegram.yaml">[Egern] Telegram</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Telegram.list">[Meta] Telegram</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/threads.list">[surge] threads</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/threads.list">[Loon] threads</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/threads.list">[QuantumultX] threads</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/threads.yaml">[Egern] threads</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/threads.list">[Meta] threads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Threads.list">[Surge] Threads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Threads.list">[Loon] Threads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Threads.list">[QuantumultX] Threads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Threads.yaml">[Egern] Threads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Threads.list">[Meta] Threads</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/tiktok.list">[surge] tiktok</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/tiktok.list">[Loon] tiktok</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/tiktok.list">[QuantumultX] tiktok</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/tiktok.yaml">[Egern] tiktok</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/tiktok.list">[Meta] tiktok</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/TikTok.list">[Surge] TikTok</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/TikTok.list">[Loon] TikTok</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/TikTok.list">[QuantumultX] TikTok</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/TikTok.yaml">[Egern] TikTok</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/TikTok.list">[Meta] TikTok</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/twitch.list">[surge] twitch</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/twitch.list">[Loon] twitch</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/twitch.list">[QuantumultX] twitch</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/twitch.yaml">[Egern] twitch</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/twitch.list">[Meta] twitch</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Twitch.list">[Surge] Twitch</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Twitch.list">[Loon] Twitch</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Twitch.list">[QuantumultX] Twitch</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Twitch.yaml">[Egern] Twitch</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Twitch.list">[Meta] Twitch</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/twitter.list">[surge] twitter</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/twitter.list">[Loon] twitter</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/twitter.list">[QuantumultX] twitter</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/twitter.yaml">[Egern] twitter</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/twitter.list">[Meta] twitter</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Twitter.list">[Surge] Twitter</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Twitter.list">[Loon] Twitter</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Twitter.list">[QuantumultX] Twitter</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Twitter.yaml">[Egern] Twitter</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Twitter.list">[Meta] Twitter</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/whatsapp.list">[surge] whatsapp</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/whatsapp.list">[Loon] whatsapp</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/whatsapp.list">[QuantumultX] whatsapp</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/whatsapp.yaml">[Egern] whatsapp</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/whatsapp.list">[Meta] whatsapp</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/WhatsApp.list">[Surge] WhatsApp</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/WhatsApp.list">[Loon] WhatsApp</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/WhatsApp.list">[QuantumultX] WhatsApp</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/WhatsApp.yaml">[Egern] WhatsApp</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/WhatsApp.list">[Meta] WhatsApp</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/surge/youtube.list">[surge] youtube</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/loon/youtube.list">[Loon] youtube</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/quantumultx/youtube.list">[QuantumultX] youtube</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/egern/youtube.yaml">[Egern] youtube</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/youtube.list">[Meta] youtube</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/YouTube.list">[Surge] YouTube</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/YouTube.list">[Loon] YouTube</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/YouTube.list">[QuantumultX] YouTube</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/YouTube.yaml">[Egern] YouTube</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/YouTube.list">[Meta] YouTube</a></td>
     </tr>
 </table>
 
@@ -681,251 +681,251 @@ egern/
 
 <table>
     <tr>
-        <th>meta/domain</th>
-        <th>meta/ipcidr</th>
-        <th>meta/classical</th>
+        <th>Meta/domain</th>
+        <th>Meta/ipcidr</th>
+        <th>Meta/classical</th>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/adrules.mrs">[meta/domain] adrules(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/adrules.list">[meta/domain] adrules(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/adrules.mrs">[meta/ipcidr] adrules(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/adrules.list">[meta/ipcidr] adrules(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/classical/adrules.list">[meta/classical] adrules(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Ads.mrs">[Meta/domain] Ads(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Ads.list">[Meta/domain] Ads(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Ads.mrs">[Meta/ipcidr] Ads(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Ads.list">[Meta/ipcidr] Ads(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/classical/Ads.list">[Meta/classical] Ads(text)</a></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/ai.mrs">[meta/domain] ai(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/ai.list">[meta/domain] ai(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apns.mrs">[meta/domain] apns(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apns.list">[meta/domain] apns(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/apns.mrs">[meta/ipcidr] apns(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/apns.list">[meta/ipcidr] apns(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apple.mrs">[meta/domain] apple(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apple.list">[meta/domain] apple(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/apple.mrs">[meta/ipcidr] apple(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/apple.list">[meta/ipcidr] apple(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apple-cn.mrs">[meta/domain] apple-cn(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apple-cn.list">[meta/domain] apple-cn(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AI.mrs">[Meta/domain] AI(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AI.list">[Meta/domain] AI(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apple-proxy.mrs">[meta/domain] apple-proxy(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apple-proxy.list">[meta/domain] apple-proxy(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/APNs.mrs">[Meta/domain] APNs(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/APNs.list">[Meta/domain] APNs(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/APNs.mrs">[Meta/ipcidr] APNs(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/APNs.list">[Meta/ipcidr] APNs(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Apple.mrs">[Meta/domain] Apple(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Apple.list">[Meta/domain] Apple(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Apple.mrs">[Meta/ipcidr] Apple(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Apple.list">[Meta/ipcidr] Apple(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AppleCN.mrs">[Meta/domain] AppleCN(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AppleCN.list">[Meta/domain] AppleCN(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apple-tv.mrs">[meta/domain] apple-tv(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/apple-tv.list">[meta/domain] apple-tv(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AppleProxy.mrs">[Meta/domain] AppleProxy(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AppleProxy.list">[Meta/domain] AppleProxy(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/bilibili.mrs">[meta/domain] bilibili(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/bilibili.list">[meta/domain] bilibili(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/bilibili.mrs">[meta/ipcidr] bilibili(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/bilibili.list">[meta/ipcidr] bilibili(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/cn.mrs">[meta/domain] cn(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/cn.list">[meta/domain] cn(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/cn.mrs">[meta/ipcidr] cn(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/cn.list">[meta/ipcidr] cn(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/discord.mrs">[meta/domain] discord(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/discord.list">[meta/domain] discord(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AppleTV.mrs">[Meta/domain] AppleTV(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AppleTV.list">[Meta/domain] AppleTV(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/disney.mrs">[meta/domain] disney(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/disney.list">[meta/domain] disney(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/BiliBili.mrs">[Meta/domain] BiliBili(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/BiliBili.list">[Meta/domain] BiliBili(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/BiliBili.mrs">[Meta/ipcidr] BiliBili(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/BiliBili.list">[Meta/ipcidr] BiliBili(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/CN.mrs">[Meta/domain] CN(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/CN.list">[Meta/domain] CN(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/CN.mrs">[Meta/ipcidr] CN(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/CN.list">[Meta/ipcidr] CN(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Discord.mrs">[Meta/domain] Discord(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Discord.list">[Meta/domain] Discord(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/douyin.mrs">[meta/domain] douyin(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/douyin.list">[meta/domain] douyin(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Disney.mrs">[Meta/domain] Disney(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Disney.list">[Meta/domain] Disney(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/facebook.mrs">[meta/domain] facebook(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/facebook.list">[meta/domain] facebook(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/facebook.mrs">[meta/ipcidr] facebook(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/facebook.list">[meta/ipcidr] facebook(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/forum.mrs">[meta/domain] forum(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/forum.list">[meta/domain] forum(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/DouYin.mrs">[Meta/domain] DouYin(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/DouYin.list">[Meta/domain] DouYin(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/games.mrs">[meta/domain] games(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/games.list">[meta/domain] games(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/games.mrs">[meta/ipcidr] games(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/games.list">[meta/ipcidr] games(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Facebook.mrs">[Meta/domain] Facebook(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Facebook.list">[Meta/domain] Facebook(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Facebook.mrs">[Meta/ipcidr] Facebook(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Facebook.list">[Meta/ipcidr] Facebook(text)</a></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/games-cn.mrs">[meta/domain] games-cn(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/games-cn.list">[meta/domain] games-cn(text)</a></td>
-        <td></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/gfw.mrs">[meta/domain] gfw(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/gfw.list">[meta/domain] gfw(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/gfw.mrs">[meta/ipcidr] gfw(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/gfw.list">[meta/ipcidr] gfw(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/gits.mrs">[meta/domain] gits(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/gits.list">[meta/domain] gits(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Forum.mrs">[Meta/domain] Forum(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Forum.list">[Meta/domain] Forum(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/google.mrs">[meta/domain] google(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/google.list">[meta/domain] google(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/google.mrs">[meta/ipcidr] google(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/google.list">[meta/ipcidr] google(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Games.mrs">[Meta/domain] Games(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Games.list">[Meta/domain] Games(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Games.mrs">[Meta/ipcidr] Games(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Games.list">[Meta/ipcidr] Games(text)</a></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/googlefcm.mrs">[meta/domain] googlefcm(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/googlefcm.list">[meta/domain] googlefcm(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/googlefcm.mrs">[meta/ipcidr] googlefcm(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/googlefcm.list">[meta/ipcidr] googlefcm(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/httpdns.mrs">[meta/domain] httpdns(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/httpdns.list">[meta/domain] httpdns(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/httpdns.mrs">[meta/ipcidr] httpdns(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/httpdns.list">[meta/ipcidr] httpdns(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/instagram.mrs">[meta/domain] instagram(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/instagram.list">[meta/domain] instagram(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/GamesCN.mrs">[Meta/domain] GamesCN(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/GamesCN.list">[Meta/domain] GamesCN(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/line.mrs">[meta/domain] line(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/line.list">[meta/domain] line(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/line.mrs">[meta/ipcidr] line(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/line.list">[meta/ipcidr] line(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/GFW.mrs">[Meta/domain] GFW(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/GFW.list">[Meta/domain] GFW(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/GFW.mrs">[Meta/ipcidr] GFW(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/GFW.list">[Meta/ipcidr] GFW(text)</a></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/netflix.mrs">[meta/domain] netflix(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/netflix.list">[meta/domain] netflix(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/netflix.mrs">[meta/ipcidr] netflix(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/netflix.list">[meta/ipcidr] netflix(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/onedrive.mrs">[meta/domain] onedrive(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/onedrive.list">[meta/domain] onedrive(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/GitHub.mrs">[Meta/domain] GitHub(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/GitHub.list">[Meta/domain] GitHub(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/paypal.mrs">[meta/domain] paypal(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/paypal.list">[meta/domain] paypal(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Google.mrs">[Meta/domain] Google(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Google.list">[Meta/domain] Google(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Google.mrs">[Meta/ipcidr] Google(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Google.list">[Meta/ipcidr] Google(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/GoogleFCM.mrs">[Meta/domain] GoogleFCM(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/GoogleFCM.list">[Meta/domain] GoogleFCM(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/GoogleFCM.mrs">[Meta/ipcidr] GoogleFCM(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/GoogleFCM.list">[Meta/ipcidr] GoogleFCM(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/HTTPDNS.mrs">[Meta/domain] HTTPDNS(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/HTTPDNS.list">[Meta/domain] HTTPDNS(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/HTTPDNS.mrs">[Meta/ipcidr] HTTPDNS(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/HTTPDNS.list">[Meta/ipcidr] HTTPDNS(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Instagram.mrs">[Meta/domain] Instagram(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Instagram.list">[Meta/domain] Instagram(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/primevideo.mrs">[meta/domain] primevideo(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/primevideo.list">[meta/domain] primevideo(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Line.mrs">[Meta/domain] Line(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Line.list">[Meta/domain] Line(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Line.mrs">[Meta/ipcidr] Line(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Line.list">[Meta/ipcidr] Line(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Netflix.mrs">[Meta/domain] Netflix(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Netflix.list">[Meta/domain] Netflix(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Netflix.mrs">[Meta/ipcidr] Netflix(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Netflix.list">[Meta/ipcidr] Netflix(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/OneDrive.mrs">[Meta/domain] OneDrive(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/OneDrive.list">[Meta/domain] OneDrive(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/private.mrs">[meta/domain] private(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/private.list">[meta/domain] private(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/private.mrs">[meta/ipcidr] private(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/private.list">[meta/ipcidr] private(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/proxy.mrs">[meta/domain] proxy(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/proxy.list">[meta/domain] proxy(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/proxy.mrs">[meta/ipcidr] proxy(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/proxy.list">[meta/ipcidr] proxy(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/spotify.mrs">[meta/domain] spotify(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/spotify.list">[meta/domain] spotify(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/spotify.mrs">[meta/ipcidr] spotify(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/spotify.list">[meta/ipcidr] spotify(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/telegram.mrs">[meta/domain] telegram(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/telegram.list">[meta/domain] telegram(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/telegram.mrs">[meta/ipcidr] telegram(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/telegram.list">[meta/ipcidr] telegram(text)</a></td>
-        <td></td>
-    </tr>
-    <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/threads.mrs">[meta/domain] threads(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/threads.list">[meta/domain] threads(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/PayPal.mrs">[Meta/domain] PayPal(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/PayPal.list">[Meta/domain] PayPal(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/tiktok.mrs">[meta/domain] tiktok(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/tiktok.list">[meta/domain] tiktok(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/PrimeVideo.mrs">[Meta/domain] PrimeVideo(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/PrimeVideo.list">[Meta/domain] PrimeVideo(text)</a></td>
         <td></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/twitch.mrs">[meta/domain] twitch(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/twitch.list">[meta/domain] twitch(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/twitch.mrs">[meta/ipcidr] twitch(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/twitch.list">[meta/ipcidr] twitch(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Private.mrs">[Meta/domain] Private(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Private.list">[Meta/domain] Private(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Private.mrs">[Meta/ipcidr] Private(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Private.list">[Meta/ipcidr] Private(text)</a></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/twitter.mrs">[meta/domain] twitter(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/twitter.list">[meta/domain] twitter(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/twitter.mrs">[meta/ipcidr] twitter(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/twitter.list">[meta/ipcidr] twitter(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Proxy.mrs">[Meta/domain] Proxy(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Proxy.list">[Meta/domain] Proxy(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Proxy.mrs">[Meta/ipcidr] Proxy(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Proxy.list">[Meta/ipcidr] Proxy(text)</a></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/whatsapp.mrs">[meta/domain] whatsapp(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/whatsapp.list">[meta/domain] whatsapp(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/whatsapp.mrs">[meta/ipcidr] whatsapp(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/whatsapp.list">[meta/ipcidr] whatsapp(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Spotify.mrs">[Meta/domain] Spotify(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Spotify.list">[Meta/domain] Spotify(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Spotify.mrs">[Meta/ipcidr] Spotify(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Spotify.list">[Meta/ipcidr] Spotify(text)</a></td>
         <td></td>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/youtube.mrs">[meta/domain] youtube(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/domain/youtube.list">[meta/domain] youtube(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/youtube.mrs">[meta/ipcidr] youtube(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/meta/ipcidr/youtube.list">[meta/ipcidr] youtube(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Telegram.mrs">[Meta/domain] Telegram(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Telegram.list">[Meta/domain] Telegram(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Telegram.mrs">[Meta/ipcidr] Telegram(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Telegram.list">[Meta/ipcidr] Telegram(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Threads.mrs">[Meta/domain] Threads(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Threads.list">[Meta/domain] Threads(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/TikTok.mrs">[Meta/domain] TikTok(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/TikTok.list">[Meta/domain] TikTok(text)</a></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Twitch.mrs">[Meta/domain] Twitch(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Twitch.list">[Meta/domain] Twitch(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Twitch.mrs">[Meta/ipcidr] Twitch(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Twitch.list">[Meta/ipcidr] Twitch(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Twitter.mrs">[Meta/domain] Twitter(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Twitter.list">[Meta/domain] Twitter(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Twitter.mrs">[Meta/ipcidr] Twitter(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Twitter.list">[Meta/ipcidr] Twitter(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/WhatsApp.mrs">[Meta/domain] WhatsApp(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/WhatsApp.list">[Meta/domain] WhatsApp(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/WhatsApp.mrs">[Meta/ipcidr] WhatsApp(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/WhatsApp.list">[Meta/ipcidr] WhatsApp(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/YouTube.mrs">[Meta/domain] YouTube(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/YouTube.list">[Meta/domain] YouTube(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/YouTube.mrs">[Meta/ipcidr] YouTube(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/YouTube.list">[Meta/ipcidr] YouTube(text)</a></td>
         <td></td>
     </tr>
 </table>
