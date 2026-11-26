@@ -385,9 +385,11 @@ jobs:
               fi
           done
 
+          sort 'meta/proxy.list' 'meta/adrules.list' | uniq | domain_dedupe | grep -vxF -f 'meta/adrules.list' | ruleset_sort > tmp.list && mv tmp.list 'meta/proxy.list'
+
           format_ruleset_no_cidr 'download/special/china-rules.list' | grep -v '^DOMAIN-KEYWORD,' > tmp_china_rules.list
           cat 'download/special/accelerated-china.list' tmp_china_rules.list > 'cn.list'
-          sort 'meta/proxy.list' | uniq > tmp_remove.list
+          sort 'meta/proxy.list' 'meta/adrules.list' | uniq > tmp_remove.list
           sort 'cn.list' 'tmp_remove.list' | uniq | domain_dedupe | grep -vxF -f 'tmp_remove.list' | ruleset_sort > 'meta/cn.list'
 
           awk '{ sub(/,no-resolve$/, ""); print }' meta/cncidr.list > meta/cncidr-resolve.list
