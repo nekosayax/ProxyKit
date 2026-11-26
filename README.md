@@ -293,7 +293,6 @@
 
 ## 规则说明
 
-对支持 `no-resolve` 参数的代理工具规则，默认会携带 `no-resolve` 参数，而文件名以 '-resolve' 结尾的规则集会去掉 `no-resolve` 参数
 
 <table>
   <thead>
