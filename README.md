@@ -32,28 +32,28 @@ surge，loon 等支持 DOMAIN-SET 的 iOS 端代理工具，目前在使用 RULE
 
 ```
 Meta/
-   ├── Ads.list
+   ├── ADs.list
    ├── domain/
-   │      ├──Ads.mrs
-   │      └──Ads.list
+   │      ├──ADs.mrs
+   │      └──ADs.list
    ├── ipcidr/
-   │      ├──Ads.mrs
-   │      └──Ads.list
+   │      ├──ADs.mrs
+   │      └──ADs.list
    └── classical/
-          └──Ads.list
+          └──ADs.list
 
 
 Surge/
-   └── Ads.list
+   └── ADs.list
 
 Loon/
-   └── Ads.list
+   └── ADs.list
 
 QuantumultX/
-   └── Ads.list
+   └── ADs.list
 
 Egern/
-   └── Ads.yaml
+   └── ADs.yaml
 ```
 
 ## 规则说明
@@ -69,7 +69,7 @@ Egern/
   </thead>
   <tbody>
     <tr>
-      <td><code>Ads</code></td>
+      <td><code>ADs</code></td>
       <td>广告屏蔽规则
       <br> 规则源:
       <a href="https://github.com/TG-Twilight/AWAvenue-Ads-Rule">@TG-Twilight/AWAvenue-Ads-Rule</a>
@@ -403,11 +403,11 @@ Egern/
         <th>Meta</th>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/Ads.list">[Surge] Ads</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/Ads.list">[Loon] Ads</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/Ads.list">[QuantumultX] Ads</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/Ads.yaml">[Egern] Ads</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/Ads.list">[Meta] Ads</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/ADs.list">[Surge] ADs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Loon/ADs.list">[Loon] ADs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/QuantumultX/ADs.list">[QuantumultX] ADs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Egern/ADs.yaml">[Egern] ADs</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ADs.list">[Meta] ADs</a></td>
     </tr>
     <tr>
         <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Surge/AI.list">[Surge] AI</a></td>
@@ -686,11 +686,11 @@ Egern/
         <th>Meta/classical</th>
     </tr>
     <tr>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Ads.mrs">[Meta/domain] Ads(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/Ads.list">[Meta/domain] Ads(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Ads.mrs">[Meta/ipcidr] Ads(mrs)</a><br><br>
-        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/Ads.list">[Meta/ipcidr] Ads(text)</a></td>
-        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/classical/Ads.list">[Meta/classical] Ads(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/ADs.mrs">[Meta/domain] ADs(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/ADs.list">[Meta/domain] ADs(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/ADs.mrs">[Meta/ipcidr] ADs(mrs)</a><br><br>
+        <a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/ipcidr/ADs.list">[Meta/ipcidr] ADs(text)</a></td>
+        <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/classical/ADs.list">[Meta/classical] ADs(text)</a></td>
     </tr>
     <tr>
         <td><a href="https://github.com/nekosayax/rule-set/raw/refs/heads/ruleset/Meta/domain/AI.mrs">[Meta/domain] AI(mrs)</a><br><br>
