@@ -75,6 +75,7 @@ Egern/
       <a href="https://github.com/TG-Twilight/AWAvenue-Ads-Rule">@TG-Twilight/AWAvenue-Ads-Rule</a>
       <a href="https://github.com/uselibrary/PCDN">@uselibrary/PCDN</a>
       <a href="https://github.com/AdguardTeam/AdguardFilters">@AdguardTeam/AdguardFilters</a>
+      <a href="https://github.com/Cats-Team/AdRules">@Cats-Team/AdRules</a>
       </td>
     </tr>
     <tr>
@@ -954,6 +955,7 @@ Egern/
 - [@ngosang/trackerslist](https://github.com/ngosang/trackerslist)
 - [@uselibrary/PCDN](https://github.com/uselibrary/PCDN)
 - [@AdguardTeam/AdguardFilters](https://github.com/AdguardTeam/AdguardFilters)
+- [@Cats-Team/AdRules](https://github.com/Cats-Team/AdRules)
 - [@ConnersHua/RuleGo](https://github.com/ConnersHua/RuleGo)
 - [@jmdugan/blocklists](https://github.com/jmdugan/blocklists)
 

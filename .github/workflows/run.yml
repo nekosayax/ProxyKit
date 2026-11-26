@@ -141,6 +141,7 @@ jobs:
               'HTTPDNS.list https://github.com/VirgilClyne/GetSomeFries/raw/refs/heads/main/ruleset/HTTPDNS.Block.list'
               'PCDN.list https://github.com/uselibrary/PCDN/raw/refs/heads/main/pcdn.list'
               'adguard-chinese.txt https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_224_Chinese/filter.txt'
+              'adblock_lite.txt https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock_lite.txt'
           )
 
           for file in "${files[@]}"; do
@@ -156,6 +157,10 @@ jobs:
           tr -d '\r' < 'download/surge/adguard-chinese.txt' | grep -oE '^@@\|\|[A-Za-z0-9.:-]+[\^/]' | sed -E 's/^@@\|\|//; s/[\^/]$//' | sort -u > tmp_exc.list
           grep -vxF -f tmp_exc.list tmp_plain.list | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adguard-chinese.list'
           rm -f tmp_plain.list tmp_exc.list
+          tr -d '\r' < 'download/surge/adblock_lite.txt' | grep -oE '^\|\|[A-Za-z0-9.:-]+\^$' | sed -E 's/^\|\|//; s/\^$//' | sort -u > tmp_lite_plain.list
+          tr -d '\r' < 'download/surge/adblock_lite.txt' | grep -oE '^@@\|\|[A-Za-z0-9.:-]+[\^/]' | sed -E 's/^@@\|\|//; s/[\^/]$//' | sort -u > tmp_lite_exc.list
+          grep -vxF -f tmp_lite_exc.list tmp_lite_plain.list | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adblock_lite.list'
+          rm -f tmp_lite_plain.list tmp_lite_exc.list
 
       - name: Download special ruleset
         run: |
@@ -245,6 +250,7 @@ jobs:
           cat 'download/surge/AWAvenue.list' \
               'download/surge/PCDN.list' \
               'download/surge/adguard-chinese.list' \
+              'download/surge/adblock_lite.list' \
               'custom/pcdn.list' \
           > meta/adrules.list
 
