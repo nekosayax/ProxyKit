@@ -571,7 +571,7 @@ jobs:
         run: |
           titlecase() {
               case "$1" in
-                  adrules) echo "ADs" ;;
+                  adrules) echo "AntiAd" ;;
                   ai) echo "AI" ;;
                   apns) echo "APNs" ;;
                   apple) echo "Apple" ;;

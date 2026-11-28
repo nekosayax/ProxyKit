@@ -17,11 +17,11 @@
         <th>Meta</th>
     </tr>
     <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Surge/ADs.list">[Surge] ADs</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Loon/ADs.list">[Loon] ADs</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/QuantumultX/ADs.list">[QuantumultX] ADs</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Egern/ADs.yaml">[Egern] ADs</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ADs.list">[Meta] ADs</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Surge/AntiAd.list">[Surge] AntiAd</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Loon/AntiAd.list">[Loon] AntiAd</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/QuantumultX/AntiAd.list">[QuantumultX] AntiAd</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Egern/AntiAd.yaml">[Egern] AntiAd</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/AntiAd.list">[Meta] AntiAd</a></td>
     </tr>
     <tr>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Surge/AI.list">[Surge] AI</a></td>
@@ -303,7 +303,7 @@
   </thead>
   <tbody>
     <tr>
-      <td><code>ADs</code></td>
+      <td><code>AntiAd</code></td>
       <td>广告屏蔽规则
       <br> 规则源:
       <a href="https://github.com/TG-Twilight/AWAvenue-Ads-Rule">@TG-Twilight/AWAvenue-Ads-Rule</a>
@@ -634,11 +634,11 @@
         <th>Meta/classical</th>
     </tr>
     <tr>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/ADs.mrs">[Meta/domain] ADs(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/ADs.list">[Meta/domain] ADs(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/ADs.mrs">[Meta/ipcidr] ADs(mrs)</a><br><br>
-        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/ADs.list">[Meta/ipcidr] ADs(text)</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/classical/ADs.list">[Meta/classical] ADs(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AntiAd.mrs">[Meta/domain] AntiAd(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AntiAd.list">[Meta/domain] AntiAd(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/AntiAd.mrs">[Meta/ipcidr] AntiAd(mrs)</a><br><br>
+        <a href="https://nekosayax.hin0ka.com/ruleset/Meta/ipcidr/AntiAd.list">[Meta/ipcidr] AntiAd(text)</a></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/classical/AntiAd.list">[Meta/classical] AntiAd(text)</a></td>
     </tr>
     <tr>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/domain/AI.mrs">[Meta/domain] AI(mrs)</a><br><br>
