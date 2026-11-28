@@ -168,7 +168,6 @@ jobs:
               'cn-cidr.list https://github.com/NobyDa/geoip/raw/refs/heads/release/text/cn.txt'
               'apple-china.list https://github.com/felixonmars/dnsmasq-china-list/raw/refs/heads/master/apple.china.conf'
               'accelerated-china.list https://github.com/felixonmars/dnsmasq-china-list/raw/refs/heads/master/accelerated-domains.china.conf'
-              'china-rules.list https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25adbc0394103807.list'
               'proxy-data.list https://github.com/Loyalsoldier/v2ray-rules-dat/raw/refs/heads/release/proxy-list.txt'
               'tiktok-host.list https://github.com/jmdugan/blocklists/raw/refs/heads/master/corporations/tiktok/all'
           )
@@ -403,8 +402,7 @@ jobs:
 
           sort 'meta/proxy.list' 'meta/adrules.list' | uniq | domain_dedupe | grep -vxF -f 'meta/adrules.list' | ruleset_sort > tmp.list && mv tmp.list 'meta/proxy.list'
 
-          format_ruleset_no_cidr 'download/special/china-rules.list' | grep -v '^DOMAIN-KEYWORD,' > tmp_china_rules.list
-          cat 'download/special/accelerated-china.list' tmp_china_rules.list > 'cn.list'
+          cp 'download/special/accelerated-china.list' 'cn.list'
           sort 'meta/proxy.list' 'meta/adrules.list' | uniq > tmp_remove.list
           sort 'cn.list' 'tmp_remove.list' | uniq | domain_dedupe | grep -vxF -f 'tmp_remove.list' | ruleset_sort > 'meta/cn.list'
 

@@ -375,7 +375,6 @@
       <br> 不包含跨国网络服务提供商(如 Microsoft Apple 等)在中国大陆可直连的域名
       <br> 规则源:
       <a href="https://github.com/felixonmars/dnsmasq-china-list">@felixonmars/dnsmasq-china-list</a>
-      <a href="https://magicrule.pages.dev">@MagicRule</a>
       </td>
     </tr>
     <tr>
