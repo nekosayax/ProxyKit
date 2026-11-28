@@ -110,6 +110,15 @@ jobs:
               awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
           done
 
+      - name: Setup Node.js for adblock conversion
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install adblock conversion dependencies
+        run: npm ci --no-audit --no-fund
+
       - name: Download surge ruleset
         run: |
           surge_lists=('AppleProxy' 'OneDrive' 'GitHub' 'GitLab' 'Gitee' 'GitBook' 'PayPal' 'SteamCN' 'Game' 'Reddit' 'Discord' 'Whatsapp' 'Line' 'Threads' 'Instagram' 'Facebook' 'Twitter' 'Telegram' 'TikTok' 'BiliBili' 'GoogleFCM' 'YouTube' 'Google' 'Spotify' 'Twitch' 'Disney' 'PrimeVideo' 'Netflix' 'AppleTV' 'Lan' 'DouYin')
@@ -153,12 +162,8 @@ jobs:
               awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
           done
 
-          tr -d '\r' < 'download/surge/adguard-chinese.txt' | grep -oE '^\|\|[A-Za-z0-9.:-]+\^$' | sed -E 's/^\|\|//; s/\^$//' | sort -u > tmp_plain.list
-          tr -d '\r' < 'download/surge/adguard-chinese.txt' | grep -oE '^@@\|\|[A-Za-z0-9.:-]+[\^/]' | sed -E 's/^@@\|\|//; s/[\^/]$//' | sort -u > tmp_exc.list
-          grep -vxF -f tmp_exc.list tmp_plain.list | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adguard-chinese.list'
-          tr -d '\r' < 'download/surge/adblock_lite.txt' | grep -oE '^\|\|[A-Za-z0-9.:-]+\^$' | sed -E 's/^\|\|//; s/\^$//' | sort -u > tmp_lite_plain.list
-          tr -d '\r' < 'download/surge/adblock_lite.txt' | grep -oE '^@@\|\|[A-Za-z0-9.:-]+[\^/]' | sed -E 's/^@@\|\|//; s/[\^/]$//' | sort -u > tmp_lite_exc.list
-          grep -vxF -f tmp_lite_exc.list tmp_lite_plain.list | awk '/^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$/ { print "IP-CIDR,"$0"/32,no-resolve"; next } /^[0-9a-fA-F:]+$/ && /:/ { print "IP-CIDR6,"$0"/128,no-resolve"; next } /:/ { next } { print "DOMAIN-SUFFIX,"$0 }' > 'download/surge/adblock_lite.list'
+          node scripts/convert-adblock.mjs 'download/surge/adguard-chinese.txt' 'download/surge/adguard-chinese.list' tmp_exc.list tmp_exc_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/adblock_lite.txt' 'download/surge/adblock_lite.list' tmp_lite_exc.list tmp_lite_exc_suffix.list
 
       - name: Download special ruleset
         run: |
@@ -251,12 +256,16 @@ jobs:
               'custom/pcdn.list' \
           > meta/adrules.list
           # Subtract @@ exception domains (union of AdGuard + Lite) from the merged list:
-          # 1. exact matches (any line type); 2. DOMAIN-SUFFIX lines that are a parent of a @@ domain
+          # 1. exact matches (any line type); 2. DOMAIN-SUFFIX lines that are a parent of a @@ domain;
+          # 3. DOMAIN / DOMAIN-SUFFIX lines that are a subdomain of a @@ suffix (the whitelist
+          #    now only holds true blanket exceptions, so this direction is safe)
           cat tmp_exc.list tmp_lite_exc.list | sort -u > tmp_all_exc.list
           awk '{ n=split($0, p, "."); for (i=2; i<=n-1; i++) { s=p[i]; for (j=i+1; j<=n; j++) s=s"."p[j]; print s } }' tmp_all_exc.list | sort -u > tmp_exc_parents.list
+          cat tmp_exc_suffix.list tmp_lite_exc_suffix.list | sort -u > tmp_all_exc_suffix.list
           awk -F, 'NR==FNR { exc[$1]=1; next } !($2 in exc)' tmp_all_exc.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
           awk -F, 'NR==FNR { par[$1]=1; next } !($1=="DOMAIN-SUFFIX" && ($2 in par))' tmp_exc_parents.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
-          rm -f tmp_plain.list tmp_exc.list tmp_lite_plain.list tmp_lite_exc.list tmp_all_exc.list tmp_exc_parents.list tmp_adrules.list
+          awk -F, 'NR==FNR { suf[$1]=1; next } { if ($1=="DOMAIN-SUFFIX" || $1=="DOMAIN") { n=split($2, p, "."); for (i=2; i<=n; i++) { s=p[i]; for (j=i+1; j<=n; j++) s=s"."p[j]; if (s in suf) next } } print }' tmp_all_exc_suffix.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
+          rm -f tmp_exc.list tmp_exc_suffix.list tmp_lite_exc.list tmp_lite_exc_suffix.list tmp_all_exc.list tmp_all_exc_suffix.list tmp_exc_parents.list tmp_adrules.list
 
       - name: Merge apple-proxy file
         run: |
