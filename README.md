@@ -82,14 +82,14 @@
     <tr>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Surge/CNIPs-noresolve.list">[Surge] CNIPs-noresolve</a></td>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Loon/CNIPs-noresolve.list">[Loon] CNIPs-noresolve</a></td>
-        <td><a href="https://nekosayax.hin0ka.com/ruleset/QuantumultX/CNIPs-noresolve.list">[QuantumultX] CNIPs-noresolve</a></td>
+        <td></td>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Egern/CNIPs-noresolve.yaml">[Egern] CNIPs-noresolve</a></td>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/CNIPs-noresolve.list">[Meta] CNIPs-noresolve</a></td>
     </tr>
     <tr>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Surge/CNIPs.list">[Surge] CNIPs</a></td>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Loon/CNIPs.list">[Loon] CNIPs</a></td>
-        <td></td>
+        <td><a href="https://nekosayax.hin0ka.com/ruleset/QuantumultX/CNIPs.list">[QuantumultX] CNIPs</a></td>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Egern/CNIPs.yaml">[Egern] CNIPs</a></td>
         <td><a href="https://nekosayax.hin0ka.com/ruleset/Meta/CNIPs.list">[Meta] CNIPs</a></td>
     </tr>

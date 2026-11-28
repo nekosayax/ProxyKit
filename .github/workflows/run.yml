@@ -630,6 +630,8 @@ jobs:
                   fi
               done
           done
+          # Quantumult X has no no-resolve: publish its CNIPs list as CNIPs
+          mv QuantumultX/CNIPs-noresolve.list QuantumultX/CNIPs.list
 
       - name: Move files to push directory
         run: |
