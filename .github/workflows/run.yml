@@ -153,6 +153,9 @@ jobs:
               'adblock_lite.txt https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock_lite.txt'
               'adguard-exceptions.txt https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt'
               'adguard-exclusions.txt https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exclusions.txt'
+              'adguard-base.txt https://proxy.cdn.skk.moe/https/filters.adtidy.org/extension/ublock/filters/2_optimized.txt'
+              'adguard-mobile.txt https://proxy.cdn.skk.moe/https/filters.adtidy.org/extension/ublock/filters/11_optimized.txt'
+              'ublock-unbreak.txt https://ublockorigin.pages.dev/filters/unbreak.min.txt'
           )
 
           for file in "${files[@]}"; do
@@ -170,6 +173,9 @@ jobs:
           # exclusions.txt lists rules excluded from the DNS filter as block rules (||domain^);
           # like SukkaW, treat its black output as the whitelist (invert it)
           node scripts/convert-adblock.mjs 'download/surge/adguard-exclusions.txt' 'tmp_exclusions_black.list' tmp_exc_excl_white.list tmp_exc_excl_white_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/adguard-base.txt' 'download/surge/adguard-base.list' tmp_exc_base.list tmp_exc_base_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/adguard-mobile.txt' 'download/surge/adguard-mobile.list' tmp_exc_mobile.list tmp_exc_mobile_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/ublock-unbreak.txt' 'download/surge/ublock-unbreak.list' tmp_exc_unbreak.list tmp_exc_unbreak_suffix.list
           awk -F, '$1=="DOMAIN-SUFFIX"{print $2} $1=="DOMAIN"{print $2}' tmp_exclusions_black.list | sort -u > tmp_exc_excl.list
           awk -F, '$1=="DOMAIN-SUFFIX"{print $2}' tmp_exclusions_black.list | sort -u > tmp_exc_excl_suffix.list
 
@@ -261,20 +267,24 @@ jobs:
               'download/surge/PCDN.list' \
               'download/surge/adguard-chinese.list' \
               'download/surge/adblock_lite.list' \
+              'download/surge/adguard-base.list' \
+              'download/surge/adguard-mobile.list' \
+              'download/surge/ublock-unbreak.list' \
               'custom/pcdn.list' \
           > meta/adrules.list
           # Subtract @@ exception domains from the merged list, SukkaW's trie semantics:
           # 1. exact matches (any line type); 2. DOMAIN / DOMAIN-SUFFIX lines that are a
           #    subdomain of a @@ suffix. No parent pass: a whitelisted subdomain never
           #    deletes its parent suffix (a trie whitelist only removes the node itself).
-          # Whitelist = @@ rules from AdGuard Chinese + Lite + AdGuard SDNSFilter
-          # exceptions.txt, plus exclusions.txt inverted (its ||domain^ rules mean
-          # "excluded from blocking", so their black output is the whitelist).
-          cat tmp_exc.list tmp_lite_exc.list tmp_exc_adg.list tmp_exc_excl.list | sort -u > tmp_all_exc.list
-          cat tmp_exc_suffix.list tmp_lite_exc_suffix.list tmp_exc_adg_suffix.list tmp_exc_excl_suffix.list | sort -u > tmp_all_exc_suffix.list
+          # Whitelist = @@ rules from AdGuard Chinese + Lite + Base + Mobile + uBlock
+          # Unbreak + AdGuard SDNSFilter exceptions.txt, plus exclusions.txt inverted
+          # (its ||domain^ rules mean "excluded from blocking", so their black output
+          # is the whitelist). $badfilter rules count as whitelist too (SukkaW's code).
+          cat tmp_exc.list tmp_lite_exc.list tmp_exc_adg.list tmp_exc_excl.list tmp_exc_base.list tmp_exc_mobile.list tmp_exc_unbreak.list | sort -u > tmp_all_exc.list
+          cat tmp_exc_suffix.list tmp_lite_exc_suffix.list tmp_exc_adg_suffix.list tmp_exc_excl_suffix.list tmp_exc_base_suffix.list tmp_exc_mobile_suffix.list tmp_exc_unbreak_suffix.list | sort -u > tmp_all_exc_suffix.list
           awk -F, 'NR==FNR { exc[$1]=1; next } !($2 in exc)' tmp_all_exc.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
           awk -F, 'NR==FNR { suf[$1]=1; next } { if ($1=="DOMAIN-SUFFIX" || $1=="DOMAIN") { n=split($2, p, "."); for (i=2; i<=n; i++) { s=p[i]; for (j=i+1; j<=n; j++) s=s"."p[j]; if (s in suf) next } } print }' tmp_all_exc_suffix.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
-          rm -f tmp_exc.list tmp_exc_suffix.list tmp_lite_exc.list tmp_lite_exc_suffix.list tmp_exc_adg.list tmp_exc_adg_suffix.list tmp_exc_excl.list tmp_exc_excl_suffix.list tmp_exc_excl_white.list tmp_exc_excl_white_suffix.list tmp_exclusions_black.list tmp_all_exc.list tmp_all_exc_suffix.list tmp_adrules.list
+          rm -f tmp_exc.list tmp_exc_suffix.list tmp_lite_exc.list tmp_lite_exc_suffix.list tmp_exc_adg.list tmp_exc_adg_suffix.list tmp_exc_excl.list tmp_exc_excl_suffix.list tmp_exc_excl_white.list tmp_exc_excl_white_suffix.list tmp_exclusions_black.list tmp_exc_base.list tmp_exc_base_suffix.list tmp_exc_mobile.list tmp_exc_mobile_suffix.list tmp_exc_unbreak.list tmp_exc_unbreak_suffix.list tmp_all_exc.list tmp_all_exc_suffix.list tmp_adrules.list
 
       - name: Merge apple-proxy file
         run: |
