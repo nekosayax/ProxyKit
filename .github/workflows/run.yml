@@ -1,0 +1,539 @@
+name: Generate RULE-SET
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 23 * * *"
+  push:
+    branches:
+      - master
+    paths:
+      - "custom/**"
+      - "scripts/**"
+      - ".github/workflows/run.yml"
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set variables
+        run: |
+          echo "meta_domains=meta-rules/geo/geosite/classical" >> ${GITHUB_ENV}
+          echo "meta_ipcidr=meta-rules/geo/geoip/classical" >> ${GITHUB_ENV}
+        shell: bash
+
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+
+      - name: Checkout "MetaCubeX/meta-rules-dat"
+        uses: actions/checkout@v7
+        with:
+          repository: "MetaCubeX/meta-rules-dat"
+          ref: meta
+          path: "meta-rules"
+          sparse-checkout: |
+            geo/geosite/classical
+            geo/geoip/classical
+
+      - name: Checkout "Loyalsoldier/geoip"
+        uses: actions/checkout@v7
+        with:
+          repository: "Loyalsoldier/geoip"
+          path: ls-geoip
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: ./ls-geoip/go.mod
+          cache-dependency-path: ./ls-geoip/go.sum
+
+      - name: Run go build geoip
+        run: |
+          cd ls-geoip || exit 1
+          rm -f convert.go init.go list.go lookup.go
+          go build -o ../geoip
+
+      - name: Make directories
+        run: |
+          mkdir -p download/meta
+          mkdir -p download/surge
+          mkdir -p download/special
+          mkdir -p meta
+          mkdir -p surge
+          mkdir -p quantumultx
+          mkdir -p loon
+          mkdir -p egern
+          mkdir -p push
+
+      - name: Download meta ruleset
+        run: |
+          domain_lists=('category-httpdns-cn' 'apple' 'onedrive' 'github' 'gitlab' 'gitee' 'gitbook' 'apple-intelligence' 'category-ai-!cn' 'paypal' 'category-game-accelerator-cn' 'category-game-platforms-download@cn' 'category-games@cn' 'category-game-platforms-download' 'category-games-!cn' 'category-forums' 'discord' 'line' 'telegram' 'whatsapp' 'instagram' 'twitter' 'threads' 'facebook' 'tiktok' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'disney' 'primevideo' 'netflix' 'apple-tvplus' 'tld-!cn' 'category-anticensorship' 'gfw' 'private')
+
+          for list in "${domain_lists[@]}"; do
+              cp "${meta_domains}/${list}.list" "download/meta/${list}.list"
+          done
+
+          ipcidr_lists=('facebook' 'telegram' 'twitter' 'google' 'netflix' 'private')
+
+          for list in "${ipcidr_lists[@]}"; do
+              echo >> "download/meta/${list}.list"
+              cat "${meta_ipcidr}/${list}.list" >> "download/meta/${list}.list"
+          done
+
+          files=(
+              'ai.list https://github.com/ACL4SSR/ACL4SSR/raw/refs/heads/master/Clash/Ruleset/AI.list'
+              'DouYin.list https://github.com/LM-Firefly/Rules/raw/refs/heads/master/Domestic-Services/ByteDance.list'
+              'Game.list https://github.com/LM-Firefly/Rules/raw/refs/heads/master/Game.list'
+          )
+
+          for file in "${files[@]}"; do
+              set -- $file
+              curl -fsSL "$2" > "download/meta/$1" || { echo "Download Failed: $1"; exit 1; }
+          done
+
+          sed -n '/## >> 抖音/,/##/{//!p}' "download/meta/DouYin.list" > tmp.list && mv tmp.list "download/meta/douyin.list"
+
+          for file in download/meta/*.list; do
+              awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+      - name: Setup Node.js for adblock conversion
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: scripts/package-lock.json
+
+      - name: Install adblock conversion dependencies
+        run: npm ci --prefix scripts --no-audit --no-fund
+
+      - name: Download surge ruleset
+        run: |
+          files=(
+              'Apple-Proxy.list https://github.com/Elysian-Realme/FuGfConfig/raw/refs/heads/main/ConfigFile/Loon/Apple/no-cn-cdn-domain.list'
+              'Global.list https://github.com/SukkaW/Surge/raw/refs/heads/master/Source/non_ip/global.conf'
+              'AI.list https://github.com/ConnersHua/RuleGo/raw/refs/heads/master/Surge/Ruleset/Extra/AI.list'
+              'AWAvenue.list https://github.com/TG-Twilight/AWAvenue-Ads-Rule/raw/refs/heads/main/Filters/AWAvenue-Ads-Rule-Surge-RULE-SET.list'
+              'HTTPDNS.list https://github.com/VirgilClyne/GetSomeFries/raw/refs/heads/main/ruleset/HTTPDNS.Block.list'
+              'PCDN.list https://github.com/uselibrary/PCDN/raw/refs/heads/main/pcdn.list'
+              'adguard-chinese.txt https://proxy.cdn.skk.moe/https/filters.adtidy.org/extension/ublock/filters/224_optimized.txt'
+              'adblock_lite.txt https://raw.githubusercontent.com/Cats-Team/AdRules/main/adblock_lite.txt'
+              'adguard-exceptions.txt https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exceptions.txt'
+              'adguard-exclusions.txt https://raw.githubusercontent.com/AdguardTeam/AdGuardSDNSFilter/master/Filters/exclusions.txt'
+              'adguard-base.txt https://proxy.cdn.skk.moe/https/filters.adtidy.org/extension/ublock/filters/2_optimized.txt'
+              'adguard-mobile.txt https://proxy.cdn.skk.moe/https/filters.adtidy.org/extension/ublock/filters/11_optimized.txt'
+              'ublock-unbreak.txt https://ublockorigin.pages.dev/filters/unbreak.min.txt'
+          )
+
+          for file in "${files[@]}"; do
+              set -- $file
+              curl -fsSL "$2" > "download/surge/$1" || { echo "Download Failed: $1"; exit 1; }
+          done
+
+          for file in download/surge/*.list; do
+              awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+          node scripts/convert-adblock.mjs 'download/surge/adguard-chinese.txt' 'download/surge/adguard-chinese.list' tmp_exc.list tmp_exc_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/adblock_lite.txt' 'download/surge/adblock_lite.list' tmp_lite_exc.list tmp_lite_exc_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/adguard-exceptions.txt' 'download/surge/adguard-exceptions.list' tmp_exc_adg.list tmp_exc_adg_suffix.list
+          # exclusions.txt lists rules excluded from the DNS filter as block rules (||domain^);
+          # like SukkaW, treat its black output as the whitelist (invert it)
+          node scripts/convert-adblock.mjs 'download/surge/adguard-exclusions.txt' 'tmp_exclusions_black.list' tmp_exc_excl_white.list tmp_exc_excl_white_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/adguard-base.txt' 'download/surge/adguard-base.list' tmp_exc_base.list tmp_exc_base_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/adguard-mobile.txt' 'download/surge/adguard-mobile.list' tmp_exc_mobile.list tmp_exc_mobile_suffix.list
+          node scripts/convert-adblock.mjs 'download/surge/ublock-unbreak.txt' 'download/surge/ublock-unbreak.list' tmp_exc_unbreak.list tmp_exc_unbreak_suffix.list
+          awk -F, '$1=="DOMAIN-SUFFIX"{print $2} $1=="DOMAIN"{print $2}' tmp_exclusions_black.list | sort -u > tmp_exc_excl.list
+          awk -F, '$1=="DOMAIN-SUFFIX"{print $2}' tmp_exclusions_black.list | sort -u > tmp_exc_excl_suffix.list
+
+      - name: Download special ruleset
+        run: |
+          files=(
+              'ai-surge.list https://ruleset.skk.moe/List/non_ip/ai.conf'
+              'apple-cn-surge.list https://ruleset.skk.moe/List/non_ip/apple_cn.conf'
+              'cn-cidr.list https://github.com/NobyDa/geoip/raw/refs/heads/release/text/cn.txt'
+              'apple-china.list https://github.com/felixonmars/dnsmasq-china-list/raw/refs/heads/master/apple.china.conf'
+              'accelerated-china.list https://github.com/felixonmars/dnsmasq-china-list/raw/refs/heads/master/accelerated-domains.china.conf'
+              'proxy-data.list https://github.com/Loyalsoldier/v2ray-rules-dat/raw/refs/heads/release/proxy-list.txt'
+              'tiktok-host.list https://github.com/jmdugan/blocklists/raw/refs/heads/master/corporations/tiktok/all'
+          )
+
+          for file in "${files[@]}"; do
+              set -- $file
+              curl -fsSL "$2" > "download/special/$1" || { echo "Download Failed: $1"; exit 1; }
+          done
+
+          for file in download/special/*.list; do
+              awk '{ gsub(/[[:cntrl:]]/, "", $0) } { gsub(/[^:]\/\/.*/, "", $0) } { gsub(/,\s+/, ",", $0) } /^\s*[#;]/ { next } /^$/ { next } { print $0 } END { print "" }' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+          for file in download/special/*-domains.list; do
+              awk '/_.*\.skk\.moe/ { next } /^+\./ { sub(/^+\./, "DOMAIN-SUFFIX,"); print; next } /^\w/ { print "DOMAIN," $0 }' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+          for file in download/special/*-surge.list; do
+              awk '!/_.*\.skk\.moe/' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+          for file in download/special/*-cidr.list; do
+              awk '/:/ { print "IP-CIDR6," $0 ",no-resolve"; next } { print "IP-CIDR," $0 ",no-resolve" }' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+          for file in download/special/*-china.list; do
+              awk '{ sub(/^server=\//, "DOMAIN-SUFFIX,"); sub(/\/114\.114\.114\.114$/, ""); print }' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+
+          for file in download/special/*-data.list; do
+              awk '
+                  /^full:/   { sub(/^full:/, "DOMAIN,"); print; next }
+                  /^regexp:/ { sub(/^regexp:/, "DOMAIN-REGEX,"); print; next }
+                  /^\w/ { print "DOMAIN-SUFFIX," $0 }
+              ' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+          for file in download/special/*-host.list; do
+              awk '{ sub(/^0\.0\.0\.0\s+/, "DOMAIN-SUFFIX,"); print }' "$file" > tmp.list && mv tmp.list "${file}"
+          done
+
+
+      - name: Copy single files
+        run: |
+          cp 'download/special/cn-cidr.list' 'meta/cncidr.list'
+          cp 'custom/apns.list' 'meta/apns.list'
+
+      - name: Merge files
+        run: |
+          src1_dir="download/meta"
+          dst_dir="meta"
+
+          src1_names=('onedrive' 'paypal' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'disney' 'primevideo' 'netflix' 'apple-tvplus' 'douyin' 'private')
+
+
+          dst_names=('onedrive' 'paypal' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'disney' 'primevideo' 'netflix' 'apple-tv' 'douyin' 'private')
+
+          for i in "${!dst_names[@]}"; do
+              src1_file="$src1_dir/${src1_names[i]}.list"
+              dst_file="$dst_dir/${dst_names[i]}.list"
+
+              cp "$src1_file" "$dst_file"
+          done
+
+      - name: Merge httpdns file
+        run: |
+          cat 'download/meta/category-httpdns-cn.list' \
+              'download/surge/HTTPDNS.list' \
+          > meta/httpdns.list
+
+      - name: Merge adrules file
+        run: |
+          cat 'download/surge/AWAvenue.list' \
+              'download/surge/PCDN.list' \
+              'download/surge/adguard-chinese.list' \
+              'download/surge/adblock_lite.list' \
+              'download/surge/adguard-base.list' \
+              'download/surge/adguard-mobile.list' \
+              'download/surge/ublock-unbreak.list' \
+              'custom/pcdn.list' \
+          > meta/adrules.list
+          # Subtract @@ exception domains from the merged list, SukkaW's trie semantics:
+          # 1. exact matches (any line type); 2. DOMAIN / DOMAIN-SUFFIX lines that are a
+          #    subdomain of a @@ suffix. No parent pass: a whitelisted subdomain never
+          #    deletes its parent suffix (a trie whitelist only removes the node itself).
+          # Whitelist = @@ rules from AdGuard Chinese + Lite + Base + Mobile + uBlock
+          # Unbreak + AdGuard SDNSFilter exceptions.txt, plus exclusions.txt inverted
+          # (its ||domain^ rules mean "excluded from blocking", so their black output
+          # is the whitelist). $badfilter rules count as whitelist too (SukkaW's code).
+          cat tmp_exc.list tmp_lite_exc.list tmp_exc_adg.list tmp_exc_excl.list tmp_exc_base.list tmp_exc_mobile.list tmp_exc_unbreak.list | sort -u > tmp_all_exc.list
+          cat tmp_exc_suffix.list tmp_lite_exc_suffix.list tmp_exc_adg_suffix.list tmp_exc_excl_suffix.list tmp_exc_base_suffix.list tmp_exc_mobile_suffix.list tmp_exc_unbreak_suffix.list | sort -u > tmp_all_exc_suffix.list
+          awk -F, 'NR==FNR { exc[$1]=1; next } !($2 in exc)' tmp_all_exc.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
+          awk -F, 'NR==FNR { suf[$1]=1; next } { if ($1=="DOMAIN-SUFFIX" || $1=="DOMAIN") { n=split($2, p, "."); for (i=2; i<=n; i++) { s=p[i]; for (j=i+1; j<=n; j++) s=s"."p[j]; if (s in suf) next } } print }' tmp_all_exc_suffix.list meta/adrules.list > tmp_adrules.list && mv tmp_adrules.list meta/adrules.list
+          rm -f tmp_exc.list tmp_exc_suffix.list tmp_lite_exc.list tmp_lite_exc_suffix.list tmp_exc_adg.list tmp_exc_adg_suffix.list tmp_exc_excl.list tmp_exc_excl_suffix.list tmp_exc_excl_white.list tmp_exc_excl_white_suffix.list tmp_exclusions_black.list tmp_exc_base.list tmp_exc_base_suffix.list tmp_exc_mobile.list tmp_exc_mobile_suffix.list tmp_exc_unbreak.list tmp_exc_unbreak_suffix.list tmp_all_exc.list tmp_all_exc_suffix.list tmp_adrules.list
+
+      - name: Merge apple-proxy file
+        run: |
+          cat 'custom/apple-intelligence.list' \
+              'download/meta/apple-intelligence.list' \
+              'download/surge/Apple-Proxy.list' \
+          > meta/apple-proxy.list
+
+      - name: Merge apple-cn file
+        run: |
+          cat 'download/special/apple-cn-surge.list' \
+              'download/special/apple-china.list' \
+          > meta/apple-cn.list
+
+      - name: Merge apple file
+        run: |
+          cat 'custom/apple.list' \
+              'meta/apple-proxy.list' \
+              'download/meta/apple.list' \
+          > meta/apple.list
+
+
+      - name: Merge games-cn file
+        run: |
+          cat 'download/meta/category-game-accelerator-cn.list' \
+              'download/meta/category-game-platforms-download@cn.list' \
+              'download/meta/category-games@cn.list' \
+          > meta/games-cn.list
+
+      - name: Merge games file
+        run: |
+          cat 'meta/games-cn.list' \
+              'download/meta/category-game-platforms-download.list' \
+              'download/meta/category-games-!cn.list' \
+              'download/meta/Game.list' \
+          > meta/games.list
+
+      - name: Merge gits file
+        run: |
+          cat 'download/meta/github.list' \
+              'download/meta/gitlab.list' \
+              'download/meta/gitee.list' \
+              'download/meta/gitbook.list' \
+          > meta/gits.list
+
+      - name: Merge ai file
+        run: |
+          cat 'custom/apple-intelligence.list' \
+              'download/surge/AI.list' \
+              'download/special/ai-surge.list' \
+              'download/meta/apple-intelligence.list' \
+              'download/meta/category-ai-!cn.list' \
+              'download/meta/ai.list' \
+          > meta/ai.list
+
+
+      - name: Merge social apps file
+        run: |
+          cp 'download/meta/instagram.list' meta/instagram.list
+          cp 'download/meta/twitter.list' meta/twitter.list
+          cp 'download/meta/threads.list' meta/threads.list
+          cp 'download/meta/facebook.list' meta/facebook.list
+          cp 'download/meta/discord.list' meta/discord.list
+          cp 'download/meta/telegram.list' meta/telegram.list
+          cp 'download/meta/line.list' meta/line.list
+          cp 'download/meta/whatsapp.list' meta/whatsapp.list
+
+      - name: Merge tiktok file
+        run: |
+          cat 'download/meta/tiktok.list' \
+              'download/special/tiktok-host.list' \
+          > meta/tiktok.list
+
+      - name: Merge forum file
+        run: |
+          cp 'download/meta/category-forums.list' meta/forum.list
+
+
+      - name: Merge gfw file
+        run: |
+          cat 'download/meta/category-anticensorship.list' \
+              'download/meta/gfw.list' \
+          > meta/gfw.list
+
+      - name: Merge proxy file
+        run: |
+          cat 'meta/tiktok.list' \
+              'meta/gfw.list' \
+              'download/surge/Global.list' \
+              'download/special/proxy-data.list' \
+              'download/meta/tld-!cn.list' \
+          > meta/proxy.list
+
+
+      - name: Deduplicate ruleset
+        run: |
+          source scripts/ruleset_process.sh
+
+          for file in meta/*.list ; do
+              if grep -q '^IP-CIDR' "${file}"; then
+                  awk -F, '/^IP-CIDR/ { print $2; next }' "${file}" | ./geoip merge | awk '/:/ { print "IP-CIDR6," $0 ",no-resolve"; next } { print "IP-CIDR," $0 ",no-resolve" }' > tmp_cidr.list
+
+                  format_ruleset_no_cidr "${file}" | domain_dedupe > tmp_no_cidr.list
+
+                  cat tmp_cidr.list tmp_no_cidr.list | ruleset_sort > "${file}"
+              else
+                  format_ruleset_no_cidr "${file}" | domain_dedupe | ruleset_sort > tmp.list && mv tmp.list "${file}"
+              fi
+          done
+
+          sort 'meta/proxy.list' 'meta/adrules.list' | uniq | domain_dedupe | grep -vxF -f 'meta/adrules.list' | ruleset_sort > tmp.list && mv tmp.list 'meta/proxy.list'
+
+          sort 'meta/google.list' 'meta/youtube.list' | uniq | domain_dedupe | grep -vxF -f 'meta/youtube.list' | ruleset_sort > tmp.list && mv tmp.list 'meta/google.list'
+
+          cp 'download/special/accelerated-china.list' 'cn.list'
+          sort 'meta/proxy.list' 'meta/adrules.list' | uniq > tmp_remove.list
+          sort 'cn.list' 'tmp_remove.list' | uniq | domain_dedupe | grep -vxF -f 'tmp_remove.list' | ruleset_sort > 'meta/cn.list'
+
+          awk '{ sub(/,no-resolve$/, ""); print }' meta/cncidr.list > meta/cncidr-resolve.list
+
+
+      - name: Generate quantumultx ruleset
+        run: |
+          for file in meta/*.list; do
+              awk -v filename="$(basename "$file" .list)" '{
+                  if ($0 ~ /^DOMAIN-REGEX,/ || $0 ~ /^PROCESS-NAME,/) {
+                      next;
+                  }
+                  sub(/^DOMAIN/, "HOST");
+                  sub(/^DOMAIN-SUFFIX/, "HOST-SUFFIX");
+                  sub(/^DOMAIN-KEYWORD/, "HOST-KEYWORD");
+                  sub(/^DOMAIN-WILDCARD/, "HOST-WILDCARD");
+                  sub(/^IP-CIDR6/, "IP6-CIDR");
+                  sub(/,no-resolve$/, "");
+                  print $0 "," filename;
+              }' "$file" > "quantumultx/$(basename "$file")"
+          done
+          rm -f quantumultx/*-resolve.list
+
+      - name: Generate loon and surge ruleset
+        run: |
+          for file in meta/*.list; do
+              awk '{
+                  if ($0 ~ /^DOMAIN-REGEX,/) {
+                      next;
+                  }
+                  print;
+              }' "$file" | tee "loon/$(basename "$file")" > "surge/$(basename "$file")"
+          done
+      - name: Generate egern ruleset
+        run: |
+          for file in meta/*.list; do
+              grep -q ',no-resolve$' "$file" && found_no_resolve=1 || found_no_resolve=0
+              awk -F',' -v found_no_resolve="$found_no_resolve" '
+              BEGIN {
+                  if (found_no_resolve) print "no_resolve: true";
+              }
+              {
+                  if($1 == "DOMAIN-REGEX" && match($0, ",")){
+                      $2 = substr($0, RSTART + 1);
+                  }
+                  sub(/^"/, "", $2);
+                  sub(/^'"'"'/, "", $2);
+                  sub(/"$/, "", $2);
+                  sub(/'"'"'$/, "", $2);
+                  chars = "[{}\\[\\]&*#|<>!%@`]"
+                  if ($2 ~ "^" chars) {
+                      $2 = sprintf("\x27%s\x27", $2);
+                  }
+                  if ($1 == "DOMAIN") {
+                      if (!domain++) print "domain_set:";
+                      print "- " $2;
+                  } else if ($1 == "DOMAIN-SUFFIX") {
+                      if (!suffix++) print "domain_suffix_set:";
+                      print "- " $2;
+                  } else if ($1 == "DOMAIN-KEYWORD") {
+                      if (!keyword++) print "domain_keyword_set:";
+                      print "- " $2;
+                  } else if ($1 == "DOMAIN-WILDCARD") {
+                      if (!wildcard++) print "domain_wildcard_set:";
+                      print "- " $2;
+                  } else if ($1 == "DOMAIN-REGEX") {
+                      if (!regex++) print "domain_regex_set:";
+                      print "- " $2;
+                  } else if ($1 == "IP-CIDR") {
+                      if (!cidr++) print "ip_cidr_set:";
+                      print "- " $2;
+                  } else if ($1 == "IP-CIDR6") {
+                      if (!cidr6++) print "ip_cidr6_set:";
+                      print "- " $2;
+                  }
+              }' "$file" > "egern/$(basename "$file" ".list").yaml"
+          done
+
+
+      - name: Rename outputs to Title Case
+        run: |
+          titlecase() {
+              case "$1" in
+                  adrules) echo "AntiAd" ;;
+                  ai) echo "AI" ;;
+                  apns) echo "APNs" ;;
+                  apple) echo "Apple" ;;
+                  apple-cn) echo "AppleCN" ;;
+                  apple-proxy) echo "AppleProxy" ;;
+                  apple-tv) echo "AppleTV" ;;
+                  bilibili) echo "BiliBili" ;;
+                  cn) echo "CN" ;;
+                  cncidr) echo "CNCIDR-noresolve" ;;
+                  cncidr-resolve) echo "CNCIDR" ;;
+                  discord) echo "Discord" ;;
+                  disney) echo "Disney" ;;
+                  douyin) echo "DouYin" ;;
+                  facebook) echo "Facebook" ;;
+                  forum) echo "Forum" ;;
+                  games) echo "Games" ;;
+                  games-cn) echo "GamesCN" ;;
+                  gfw) echo "GFW" ;;
+                  gits) echo "GitHub" ;;
+                  google) echo "Google" ;;
+                  googlefcm) echo "GoogleFCM" ;;
+                  httpdns) echo "HTTPDNS" ;;
+                  instagram) echo "Instagram" ;;
+                  line) echo "Line" ;;
+                  netflix) echo "Netflix" ;;
+                  onedrive) echo "OneDrive" ;;
+                  paypal) echo "PayPal" ;;
+                  primevideo) echo "PrimeVideo" ;;
+                  private) echo "Private" ;;
+                  proxy) echo "Proxy" ;;
+                  spotify) echo "Spotify" ;;
+                  telegram) echo "Telegram" ;;
+                  threads) echo "Threads" ;;
+                  tiktok) echo "TikTok" ;;
+                  twitch) echo "Twitch" ;;
+                  twitter) echo "Twitter" ;;
+                  whatsapp) echo "WhatsApp" ;;
+                  youtube) echo "YouTube" ;;
+                  *) echo "$1" ;;
+              esac
+          }
+          mv egern Egern
+          mv surge Surge
+          mv loon Loon
+          mv quantumultx QuantumultX
+          for dir in Egern Surge Loon QuantumultX; do
+              for file in "$dir"/*; do
+                  [ -f "$file" ] || continue
+                  base=$(basename "$file")
+                  stem="${base%.*}"
+                  ext="${base##*.}"
+                  newstem=$(titlecase "$stem")
+                  if [ "$newstem" != "$stem" ]; then
+                      mv "$file" "$dir/${newstem}.${ext}"
+                  fi
+              done
+          done
+          # Quantumult X has no no-resolve: publish its CNCIDR list as CNCIDR
+          mv QuantumultX/CNCIDR-noresolve.list QuantumultX/CNCIDR.list
+
+      - name: Move files to push directory
+        run: |
+          cp -r Surge/ push/
+          cp -r QuantumultX/ push/
+          cp -r Loon/ push/
+          cp -r Egern/ push/
+
+      - name: Git push assets to "ruleset" branch
+        run: |
+          cd push || exit 1
+          git init
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b ruleset
+          git add .
+          git commit -m "updates"
+          git remote add origin "https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          git push -f origin ruleset
+
+      - name: Delete old workflow runs
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          retain_days: 3
+          keep_minimum_runs: 1

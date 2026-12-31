@@ -1,0 +1,10 @@
+{
+  "name": "proxykit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adblock filter conversion dependencies for the rule-set workflow",
+  "dependencies": {
+    "@ghostery/adblocker": "^2.20.3",
+    "tldts": "^7.6.10"
+  }
+}
